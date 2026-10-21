@@ -1,0 +1,2 @@
+video,width,height,fps,frames,processed,seconds,proc_fps,vehicle_tracks,tracks_with_plate_read,plate_events,ocr_reads
+A4CH6_3MIN.mp4,1920,1080,25.0,4536,4536,566.5,8.01,394,59,13,8092
