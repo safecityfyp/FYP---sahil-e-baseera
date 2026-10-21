@@ -24,6 +24,7 @@ CFG = dict(
     confirm_conf=0.92,
     frame_stride=1,
     emit_min_conf=0.55,
+    emit_min_conf_bike=0.40,             # two-row bike plates fuse less cleanly
     merge_window_s=12.0,                 # merge same plate across tracks within this window
     draw_width=1280,                     # annotated video width
     save_video=True,
@@ -112,6 +113,18 @@ def enhance(plate, target_h=64):
     up = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
     blur = cv2.GaussianBlur(up, (0, 0), 1.2)
     return cv2.addWeighted(up, 1.5, blur, -0.5, 0)
+
+
+def two_row_to_one(plate):
+    """Pakistani bike plates (and some square car plates) are two rows. Stitch the
+    top and bottom halves side by side so a single-line OCR reads them in order."""
+    h, w = plate.shape[:2]
+    if h < 14 or w / h >= 2.4:
+        return None
+    o = max(1, h // 12)
+    top, bot = plate[:h // 2 + o], plate[h // 2 - o:]
+    hh = min(top.shape[0], bot.shape[0])
+    return np.hstack([cv2.resize(top, (w, hh)), cv2.resize(bot, (w, hh))])
 
 
 # ----------------------------------------------------------------------------
@@ -386,7 +399,11 @@ def process_video(video_path, out_dir, plate_det, ocr, device='cuda', camera_pro
                 tr.best_q = q; tr.best_plate = pimg.copy()
                 tr.best_vehicle = vc.copy()
             rect = deskew(pimg)
-            for name, im in (('raw', pimg), ('enh', enhance(rect))):
+            variants = [('raw', pimg), ('enh', enhance(rect))]
+            two = two_row_to_one(enhance(rect))
+            if two is not None:
+                variants.append(('2row', two))
+            for name, im in variants:
                 ocr_imgs.append(cv2.cvtColor(im, cv2.COLOR_BGR2RGB))
                 ocr_meta.append((tr, name, ph, sh, pc, q))
 
@@ -443,7 +460,7 @@ def draw(frame, vis, size, scale, roi, fi, ts):
     if roi is not None:
         cv2.polylines(img, [(roi * scale).astype(np.int32)], True, (255, 200, 0), 1)
     for tr, (x1, y1, x2, y2) in vis:
-        has = tr.text is not None and tr.conf >= CFG['emit_min_conf']
+        has = tr.text is not None and tr.conf >= (CFG['emit_min_conf_bike'] if tr.cls == 3 else CFG['emit_min_conf'])
         col = (0, 220, 0) if has else (0, 165, 255)
         p1 = (int(x1 * scale), int(y1 * scale)); p2 = (int(x2 * scale), int(y2 * scale))
         cv2.rectangle(img, p1, p2, col, 2)
@@ -471,7 +488,9 @@ def _edit1(a, b):
 def build_events(tracks, fps, prof, plates_dir, video_name):
     cands = []
     for tr in tracks.values():
-        if not tr.text or tr.conf < prof['emit_min_conf']:
+        cls = max(tr.cls_votes, key=tr.cls_votes.get) if tr.cls_votes else tr.cls
+        thr = prof['emit_min_conf_bike'] if cls == 3 else prof['emit_min_conf']
+        if not tr.text or tr.conf < thr:
             continue
         cands.append(tr)
     cands.sort(key=lambda t: t.first)
@@ -498,7 +517,10 @@ def build_events(tracks, fps, prof, plates_dir, video_name):
                            vehicle=VEHICLE_NAMES.get(cls, str(cls)),
                            first_s=round(min(t.first for t in g) / fps, 2), last_s=round(max(t.last for t in g) / fps, 2),
                            track_ids='|'.join(str(t.tid) for t in g), n_reads=len(reads), support=support,
-                           plate_px_h=best.best_plate.shape[0] if best.best_plate is not None else 0, image=fn))
+                           plate_px_h=best.best_plate.shape[0] if best.best_plate is not None else 0, image=fn,
+                           # few reads or a tiny plate = likely a guess; route to a human instead of auto-accepting
+                           status='confirmed' if len(reads) >= 3 and best.best_plate is not None
+                           and best.best_plate.shape[0] >= 24 else 'review'))
     return events
 
 
