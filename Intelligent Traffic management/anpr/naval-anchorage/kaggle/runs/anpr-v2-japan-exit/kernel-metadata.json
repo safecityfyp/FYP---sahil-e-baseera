@@ -1,0 +1,17 @@
+{
+ "id": "muhammmadammar/anpr-v2-japan-exit",
+ "title": "anpr-v2-japan-exit",
+ "code_file": "anpr-v2-japan-exit.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "muhammmadammar/naval-anchorage-anpr-videos",
+  "muhammmadammar/anpr-video-detector-model"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
