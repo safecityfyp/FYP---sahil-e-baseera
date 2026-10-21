@@ -1,0 +1,13 @@
+video,plate,confidence,vehicle,first_s,last_s,track_ids,n_reads,support,plate_px_h,image
+A2D2_JapanExit3Min.mp4,EEU808,0.731,car,25.64,35.16,80,40,8,59,A2D2_JapanExit3Min_EEU808_T80.jpg
+A2D2_JapanExit3Min.mp4,LEA2740,0.576,car,32.2,43.84,86,40,0,63,A2D2_JapanExit3Min_LEA2740_T86.jpg
+A2D2_JapanExit3Min.mp4,CEC2575,0.427,motorcycle,35.88,40.36,93,40,1,56,A2D2_JapanExit3Min_CEC2575_T93.jpg
+A2D2_JapanExit3Min.mp4,WS335,0.841,car,76.67,88.91,243,40,26,70,A2D2_JapanExit3Min_WS335_T243.jpg
+A2D2_JapanExit3Min.mp4,CAV7666,0.942,truck,79.11,97.79,256|289|290,62,48,62,A2D2_JapanExit3Min_CAV7666_T290.jpg
+A2D2_JapanExit3Min.mp4,LBT915,0.579,car,92.11,105.55,306,40,4,55,A2D2_JapanExit3Min_LBT915_T306.jpg
+A2D2_JapanExit3Min.mp4,DAQ011,0.557,truck,96.31,96.31,326,2,0,41,A2D2_JapanExit3Min_DAQ011_T326.jpg
+A2D2_JapanExit3Min.mp4,DLC332,0.738,car,100.67,108.51,373,40,18,56,A2D2_JapanExit3Min_DLC332_T373.jpg
+A2D2_JapanExit3Min.mp4,BJE681,0.689,car,114.03,124.39,408,40,5,63,A2D2_JapanExit3Min_BJE681_T408.jpg
+A2D2_JapanExit3Min.mp4,BSY285,0.933,car,136.87,146.22,441,40,32,39,A2D2_JapanExit3Min_BSY285_T441.jpg
+A2D2_JapanExit3Min.mp4,BHU114,0.58,car,145.42,158.42,451,40,11,55,A2D2_JapanExit3Min_BHU114_T451.jpg
+A2D2_JapanExit3Min.mp4,PC007,0.692,car,154.18,169.06,485,40,6,58,A2D2_JapanExit3Min_PC007_T485.jpg

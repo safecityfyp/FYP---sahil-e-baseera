@@ -1,0 +1,14 @@
+{
+  "video": "A2D2_JapanExit3Min.mp4",
+  "width": 2560,
+  "height": 1440,
+  "fps": 25.0,
+  "frames": 4649,
+  "processed": 4649,
+  "seconds": 626.2,
+  "proc_fps": 7.42,
+  "vehicle_tracks": 187,
+  "tracks_with_plate_read": 47,
+  "plate_events": 12,
+  "ocr_reads": 8078
+}
