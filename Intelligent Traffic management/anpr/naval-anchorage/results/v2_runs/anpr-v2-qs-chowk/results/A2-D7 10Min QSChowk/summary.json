@@ -1,0 +1,14 @@
+{
+  "video": "A2-D7 10Min QSChowk.mp4",
+  "width": 2304,
+  "height": 1296,
+  "fps": 25.0,
+  "frames": 14964,
+  "processed": 14964,
+  "seconds": 2247.7,
+  "proc_fps": 6.66,
+  "vehicle_tracks": 297,
+  "tracks_with_plate_read": 84,
+  "plate_events": 1,
+  "ocr_reads": 51997
+}

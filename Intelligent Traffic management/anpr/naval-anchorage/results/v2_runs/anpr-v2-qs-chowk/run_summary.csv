@@ -1,0 +1,2 @@
+video,width,height,fps,frames,processed,seconds,proc_fps,vehicle_tracks,tracks_with_plate_read,plate_events,ocr_reads
+A2-D7 10Min QSChowk.mp4,2304,1296,25.0,14964,14964,2247.7,6.66,297,84,1,51997
