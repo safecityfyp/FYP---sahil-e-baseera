@@ -1,0 +1,2 @@
+video,width,height,fps,frames,processed,seconds,proc_fps,vehicle_tracks,tracks_with_plate_read,plate_events,ocr_reads
+A4-CH8-3MIN.mp4,2560,1440,25.0,4501,4501,556.6,8.09,401,158,14,14128
