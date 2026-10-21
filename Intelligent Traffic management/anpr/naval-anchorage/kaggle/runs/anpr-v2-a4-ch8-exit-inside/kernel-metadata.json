@@ -1,0 +1,17 @@
+{
+ "id": "muhammmadammar/anpr-v2-a4-ch8-exit-inside",
+ "title": "anpr-v2-a4-ch8-exit-inside",
+ "code_file": "anpr-v2-a4-ch8-exit-inside.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "muhammmadammar/naval-anchorage-anpr-videos",
+  "muhammmadammar/anpr-video-detector-model"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
