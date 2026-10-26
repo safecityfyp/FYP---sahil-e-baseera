@@ -1,0 +1,70 @@
+[
+ {
+  "track": 202,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": null,
+  "plate_raw": "ID95",
+  "plate_conf": 0.117,
+  "t0": 159.36,
+  "t1": 164.56,
+  "measurable": true,
+  "distance_m": 43.7,
+  "duration_s": 3.92,
+  "speed_kmh": 40.1,
+  "error_kmh": 4.7,
+  "peak_1s_kmh": 42.1,
+  "sigma_cal_kmh": 2.36,
+  "sigma_meas_kmh": 0.28,
+  "zone_t0": 160.0,
+  "zone_t1": 163.92,
+  "n_obs": 45,
+  "tag": "Over 30",
+  "plate_distance": 99,
+  "score": 1.0,
+  "clock_t0": "17:04:24",
+  "clock_t1": "17:04:30",
+  "gt": {
+   "track": 202,
+   "clock_start": "17:04:25.440",
+   "clock_end": "17:04:29.360",
+   "duration_s": 3.9199999999999875,
+   "estimate_kmh": 40.1,
+   "error_bar_kmh": 4.7,
+   "gps_kmh": 36.8,
+   "error_kmh": 3.3,
+   "gps_range_kmh": [
+    36.3,
+    37.2
+   ],
+   "within_error_bar": true,
+   "gps_series": [
+    [
+     "17:04:25",
+     37.7
+    ],
+    [
+     "17:04:26",
+     38.8
+    ],
+    [
+     "17:04:27",
+     37.0
+    ],
+    [
+     "17:04:28",
+     35.2
+    ],
+    [
+     "17:04:29",
+     36.2
+    ],
+    [
+     "17:04:30",
+     36.3
+    ]
+   ]
+  }
+ }
+]

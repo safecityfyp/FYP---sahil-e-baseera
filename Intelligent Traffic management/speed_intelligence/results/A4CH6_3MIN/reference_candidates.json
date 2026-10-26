@@ -1,0 +1,40 @@
+[
+ {
+  "track": 128,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": null,
+  "plate_raw": null,
+  "plate_conf": 0.0,
+  "t0": 89.04,
+  "t1": 106.64,
+  "measurable": false,
+  "distance_m": 18.7,
+  "duration_s": 7.44,
+  "plate_distance": 99,
+  "score": 1.0,
+  "clock_t0": "16:32:28",
+  "clock_t1": "16:32:46",
+  "gt": null
+ },
+ {
+  "track": 147,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": "I674",
+  "plate_raw": "I674",
+  "plate_conf": 0.568,
+  "t0": 101.36,
+  "t1": 115.28,
+  "measurable": false,
+  "distance_m": 17.45,
+  "duration_s": 4.0,
+  "plate_distance": 6,
+  "score": 1.0,
+  "clock_t0": "16:32:40",
+  "clock_t1": "16:32:54",
+  "gt": null
+ }
+]
