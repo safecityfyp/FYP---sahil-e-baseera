@@ -1,0 +1,16 @@
+{
+ "id": "muhammmadammar/navspeed-extract",
+ "title": "navspeed-extract",
+ "code_file": "navspeed-extract.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "muhammmadammar/naval-anchorage-speed-data"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

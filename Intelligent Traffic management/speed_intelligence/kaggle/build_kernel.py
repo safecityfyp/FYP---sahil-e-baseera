@@ -1,0 +1,137 @@
+"""Build a self-contained Kaggle notebook that embeds the navspeed package and runs
+extraction + enrichment on the dataset videos.
+
+python kaggle/build_kernel.py --slug navspeed-extract --out kaggle/runs/navspeed-extract
+python -m kaggle kernels push -p kaggle/runs/navspeed-extract
+"""
+import argparse
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PKG = os.path.join(HERE, "..", "navspeed")
+
+RUN_CELL = r'''
+import os, sys, json, glob, datetime as dt, shutil, time, traceback
+
+
+class Tee:
+    def __init__(self, *s): self.s = s
+    def write(self, x):
+        for f in self.s: f.write(x); f.flush()
+    def flush(self):
+        for f in self.s: f.flush()
+
+
+sys.stdout = Tee(sys.__stdout__, open("/kaggle/working/run.log", "a"))
+print(os.listdir("/kaggle/input"), flush=True)
+for root, dirs, files in os.walk("/kaggle/input"):
+    print(root, files[:10], flush=True)
+sys.path.insert(0, "/kaggle/working/src")
+from navspeed import extract, enrich
+from navspeed.attributes import Attributes
+from navspeed.plates import PlateReader
+
+VIDEOS = sorted(glob.glob("/kaggle/input/**/*.mp4", recursive=True))
+ONLY = __ONLY__
+if ONLY:
+    VIDEOS = [v for v in VIDEOS if any(o in os.path.basename(v) for o in ONLY)]
+print(VIDEOS)
+OUT = "/kaggle/working/out"
+for v in VIDEOS:
+    stem = os.path.splitext(os.path.basename(v))[0].replace(" ", "_")
+    od = os.path.join(OUT, stem)
+    t = time.time()
+    meta = extract.run(v, od, default_date=dt.date(2026, 10, 9), max_seconds=__MAXS__)
+    print(stem, {k: meta[k] for k in ("frames", "osd_start", "osd_accuracy_s", "seconds")}, flush=True)
+
+attrs = Attributes(device="cuda")
+plates = PlateReader()
+for od in sorted(glob.glob(OUT + "/*")):
+    t = time.time()
+    rows = enrich.run(od, attrs, plates)
+    print(os.path.basename(od), len(rows), "tracks enriched", round(time.time() - t), "s", flush=True)
+
+shutil.make_archive("/kaggle/working/navspeed_extract", "zip", OUT)
+shutil.rmtree(OUT)   # one archive downloads much faster than thousands of crops
+shutil.rmtree("/kaggle/working/src", ignore_errors=True)
+print("done")
+'''
+
+
+ANALYSIS_CELL = r'''
+import os, sys, glob, zipfile, subprocess, shutil
+sys.path.insert(0, "/kaggle/working/src")
+z = glob.glob("/kaggle/input/**/navspeed_extract.zip", recursive=True)[0]
+gpx = glob.glob("/kaggle/input/**/GPS Logger log file 01.gpx", recursive=True)[0]
+os.makedirs("/kaggle/working/runs", exist_ok=True)
+zipfile.ZipFile(z).extractall("/kaggle/working/runs")
+runs = sorted(glob.glob("/kaggle/working/runs/*"))
+open("/kaggle/working/src/run_analysis.py", "w").write(RUN_ANALYSIS)
+r = subprocess.run([sys.executable, "/kaggle/working/src/run_analysis.py", "--runs", *runs, "--gpx", gpx,
+                    "--out", "/kaggle/working/results", "--boot", "__BOOT__"], cwd="/kaggle/working/src",
+                   capture_output=True, text=True)
+print(r.stdout[-20000:]); print(r.stderr[-5000:])
+# keep small evidence: plate crops and the reference-car crops only
+for run in runs:
+    name = os.path.basename(run)
+    if os.path.isdir(os.path.join(run, "plates")):
+        shutil.copytree(os.path.join(run, "plates"), f"/kaggle/working/results/{name}/plates", dirs_exist_ok=True)
+shutil.rmtree("/kaggle/working/runs")
+shutil.rmtree("/kaggle/working/src", ignore_errors=True)
+print("done")
+'''
+
+
+def cell(src, kind="code"):
+    c = {"cell_type": kind, "metadata": {}, "source": src}
+    if kind == "code":
+        c.update(outputs=[], execution_count=None)
+    return c
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slug", default="navspeed-extract")
+    ap.add_argument("--user", default="muhammmadammar")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--only", nargs="*", default=[])
+    ap.add_argument("--max-seconds", type=float, default=None)
+    ap.add_argument("--mode", choices=["extract", "analysis"], default="extract")
+    ap.add_argument("--boot", type=int, default=12)
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    cells = [cell("# navspeed extraction\nDetection, tracking, best views, NVR clock; then body type, colour and plate reads.", "markdown"),
+             cell("!pip install -q rfdetr==1.11.2 supervision==0.30.0 open-image-models==0.6.0 fast-plate-ocr==1.1.0 "
+                  "rapidocr-onnxruntime==1.2.3 open_clip_torch==3.3.0 onnxruntime-gpu 2>&1 | tail -2")]
+    files = {}
+    for name in sorted(os.listdir(PKG)):
+        if name.endswith(".py"):
+            with open(os.path.join(PKG, name), encoding="utf-8") as f:
+                files[name] = f.read()
+    cells.append(cell("import os, json\nos.makedirs('/kaggle/working/src/navspeed', exist_ok=True)\nFILES = json.loads(" +
+                      repr(json.dumps(files)) + ")\nfor n, s in FILES.items():\n    open('/kaggle/working/src/navspeed/' + n, 'w').write(s)\nprint(sorted(FILES))"))
+    if a.mode == "extract":
+        cells.append(cell(RUN_CELL.replace("__ONLY__", repr(a.only)).replace("__MAXS__", repr(a.max_seconds))))
+    else:
+        with open(os.path.join(HERE, "..", "run_analysis.py"), encoding="utf-8") as f:
+            ra = f.read()
+        cells.append(cell("RUN_ANALYSIS = " + repr(ra) + "\n" + ANALYSIS_CELL.replace("__BOOT__", str(a.boot))))
+    nb = {"cells": cells, "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}},
+          "nbformat": 4, "nbformat_minor": 5}
+    with open(os.path.join(a.out, a.slug + ".ipynb"), "w", encoding="utf-8") as f:
+        json.dump(nb, f)
+    meta = {"id": f"{a.user}/{a.slug}", "title": a.slug, "code_file": a.slug + ".ipynb", "language": "python",
+            "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_internet": True,
+            "machine_shape": "NvidiaTeslaT4", "dataset_sources": [f"{a.user}/naval-anchorage-speed-data"],
+            "competition_sources": [], "kernel_sources": []}
+    if a.mode == "analysis":
+        meta.update(enable_gpu=False, kernel_sources=[f"{a.user}/navspeed-extract"])
+        meta.pop("machine_shape")
+    with open(os.path.join(a.out, "kernel-metadata.json"), "w") as f:
+        json.dump(meta, f, indent=1)
+    print("written", a.out)
+
+
+if __name__ == "__main__":
+    main()
