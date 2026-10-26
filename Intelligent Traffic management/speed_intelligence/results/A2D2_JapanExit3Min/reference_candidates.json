@@ -1,0 +1,310 @@
+[
+ {
+  "track": 17,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": null,
+  "plate_raw": "S65300",
+  "plate_conf": 0.099,
+  "t0": 32.237,
+  "t1": 42.795,
+  "measurable": true,
+  "distance_m": 36.78,
+  "duration_s": 8.96,
+  "speed_kmh": 14.8,
+  "error_kmh": 2.9,
+  "peak_1s_kmh": 21.2,
+  "sigma_cal_kmh": 1.44,
+  "sigma_meas_kmh": 0.12,
+  "zone_t0": 33.52,
+  "zone_t1": 42.48,
+  "n_obs": 86,
+  "tag": "",
+  "plate_distance": 99,
+  "score": 1.0,
+  "clock_t0": "17:30:12",
+  "clock_t1": "17:30:22",
+  "gt": {
+   "track": 17,
+   "clock_start": "17:30:13.520",
+   "clock_end": "17:30:22.480",
+   "duration_s": 8.959999999999994,
+   "estimate_kmh": 14.8,
+   "error_bar_kmh": 2.9,
+   "gps_kmh": 10.4,
+   "error_kmh": 4.4,
+   "gps_range_kmh": [
+    9.4,
+    11.8
+   ],
+   "within_error_bar": false,
+   "gps_series": [
+    [
+     "17:30:13",
+     17.8
+    ],
+    [
+     "17:30:14",
+     14.6
+    ],
+    [
+     "17:30:15",
+     11.4
+    ],
+    [
+     "17:30:16",
+     11.0
+    ],
+    [
+     "17:30:17",
+     11.0
+    ],
+    [
+     "17:30:18",
+     11.6
+    ],
+    [
+     "17:30:19",
+     10.5
+    ],
+    [
+     "17:30:20",
+     9.9
+    ],
+    [
+     "17:30:21",
+     7.2
+    ],
+    [
+     "17:30:22",
+     6.0
+    ],
+    [
+     "17:30:23",
+     5.4
+    ]
+   ]
+  }
+ },
+ {
+  "track": 60,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": null,
+  "plate_raw": "AS365",
+  "plate_conf": 0.276,
+  "t0": 76.712,
+  "t1": 85.831,
+  "measurable": true,
+  "distance_m": 13.22,
+  "duration_s": 2.16,
+  "speed_kmh": 22.0,
+  "error_kmh": 4.1,
+  "peak_1s_kmh": 25.9,
+  "sigma_cal_kmh": 2.07,
+  "sigma_meas_kmh": 0.2,
+  "zone_t0": 80.23,
+  "zone_t1": 82.39,
+  "n_obs": 26,
+  "tag": "",
+  "plate_distance": 99,
+  "score": 1.0,
+  "clock_t0": "17:30:56",
+  "clock_t1": "17:31:05",
+  "gt": {
+   "track": 60,
+   "clock_start": "17:31:00.230",
+   "clock_end": "17:31:02.390",
+   "duration_s": 2.1599999999999966,
+   "estimate_kmh": 22.0,
+   "error_bar_kmh": 4.1,
+   "gps_kmh": 0.0,
+   "error_kmh": 22.0,
+   "gps_range_kmh": [
+    0.0,
+    0.0
+   ],
+   "within_error_bar": false,
+   "gps_series": [
+    [
+     "17:31:00",
+     0.0
+    ],
+    [
+     "17:31:01",
+     0.0
+    ],
+    [
+     "17:31:02",
+     0.0
+    ],
+    [
+     "17:31:03",
+     0.0
+    ]
+   ]
+  }
+ },
+ {
+  "track": 96,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": null,
+  "plate_raw": "BT332",
+  "plate_conf": 0.154,
+  "t0": 137.105,
+  "t1": 145.984,
+  "measurable": true,
+  "distance_m": 37.5,
+  "duration_s": 7.52,
+  "speed_kmh": 17.9,
+  "error_kmh": 1.9,
+  "peak_1s_kmh": 25.4,
+  "sigma_cal_kmh": 0.93,
+  "sigma_meas_kmh": 0.15,
+  "zone_t0": 137.99,
+  "zone_t1": 145.5,
+  "n_obs": 87,
+  "tag": "",
+  "plate_distance": 99,
+  "score": 1.0,
+  "clock_t0": "17:31:57",
+  "clock_t1": "17:32:05",
+  "gt": {
+   "track": 96,
+   "clock_start": "17:31:57.990",
+   "clock_end": "17:32:05.500",
+   "duration_s": 7.509999999999991,
+   "estimate_kmh": 17.9,
+   "error_bar_kmh": 1.9,
+   "gps_kmh": 31.6,
+   "error_kmh": -13.7,
+   "gps_range_kmh": [
+    28.0,
+    34.6
+   ],
+   "within_error_bar": false,
+   "gps_series": [
+    [
+     "17:31:57",
+     13.5
+    ],
+    [
+     "17:31:58",
+     20.5
+    ],
+    [
+     "17:31:59",
+     20.5
+    ],
+    [
+     "17:32:00",
+     23.8
+    ],
+    [
+     "17:32:01",
+     27.9
+    ],
+    [
+     "17:32:02",
+     32.5
+    ],
+    [
+     "17:32:03",
+     37.7
+    ],
+    [
+     "17:32:04",
+     40.8
+    ],
+    [
+     "17:32:05",
+     43.5
+    ],
+    [
+     "17:32:06",
+     43.9
+    ]
+   ]
+  }
+ },
+ {
+  "track": 119,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": null,
+  "plate_raw": null,
+  "plate_conf": 0.0,
+  "t0": 178.301,
+  "t1": 185.9,
+  "measurable": true,
+  "distance_m": 27.32,
+  "duration_s": 5.92,
+  "speed_kmh": 16.6,
+  "error_kmh": 2.2,
+  "peak_1s_kmh": 21.7,
+  "sigma_cal_kmh": 1.08,
+  "sigma_meas_kmh": 0.14,
+  "zone_t0": 179.26,
+  "zone_t1": 185.18,
+  "n_obs": 61,
+  "tag": "",
+  "plate_distance": 99,
+  "score": 1.0,
+  "clock_t0": "17:32:38",
+  "clock_t1": "17:32:45",
+  "gt": {
+   "track": 119,
+   "clock_start": "17:32:39.260",
+   "clock_end": "17:32:45.180",
+   "duration_s": 5.920000000000016,
+   "estimate_kmh": 16.6,
+   "error_bar_kmh": 2.2,
+   "gps_kmh": 34.3,
+   "error_kmh": -17.7,
+   "gps_range_kmh": [
+    32.1,
+    35.8
+   ],
+   "within_error_bar": false,
+   "gps_series": [
+    [
+     "17:32:39",
+     38.1
+    ],
+    [
+     "17:32:40",
+     38.5
+    ],
+    [
+     "17:32:41",
+     36.9
+    ],
+    [
+     "17:32:42",
+     35.4
+    ],
+    [
+     "17:32:43",
+     33.0
+    ],
+    [
+     "17:32:44",
+     31.5
+    ],
+    [
+     "17:32:45",
+     27.8
+    ],
+    [
+     "17:32:46",
+     23.6
+    ]
+   ]
+  }
+ }
+]
