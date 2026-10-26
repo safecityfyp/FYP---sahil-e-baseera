@@ -1,0 +1,6 @@
+{
+ "_note": "Tracks of the reference Cultus (LEA-2940) in each extracted video. Found by plate read and by timing against the user's per-camera stills (Car On Each Camera folder); checked by eye on the saved crops. Used only to pick which track to score; never used for calibration.",
+ "A2D2_JapanExit3Min": [17],
+ "A2D4_Japan_10Min": [104, 131],
+ "A2-D7_10Min_QSChowk": [28]
+}
