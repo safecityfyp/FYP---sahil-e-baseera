@@ -1,0 +1,508 @@
+[
+ {
+  "track": 44,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": null,
+  "plate_raw": null,
+  "plate_conf": 0.0,
+  "t0": 92.768,
+  "t1": 105.884,
+  "measurable": true,
+  "distance_m": 10.1,
+  "duration_s": 10.56,
+  "speed_kmh": 3.4,
+  "error_kmh": 21.2,
+  "peak_1s_kmh": 12.4,
+  "sigma_cal_kmh": 10.62,
+  "sigma_meas_kmh": 0.14,
+  "zone_t0": 93.97,
+  "zone_t1": 104.52,
+  "n_obs": 103,
+  "tag": "",
+  "plate_distance": 99,
+  "score": 1.0,
+  "clock_t0": "17:27:26",
+  "clock_t1": "17:27:39",
+  "gt": {
+   "track": 44,
+   "clock_start": "17:27:27.410",
+   "clock_end": "17:27:37.960",
+   "duration_s": 10.549999999999997,
+   "estimate_kmh": 3.4,
+   "error_bar_kmh": 21.2,
+   "gps_kmh": 31.3,
+   "error_kmh": -27.9,
+   "gps_range_kmh": [
+    31.0,
+    31.3
+   ],
+   "within_error_bar": false,
+   "gps_series": [
+    [
+     "17:27:27",
+     24.3
+    ],
+    [
+     "17:27:28",
+     25.3
+    ],
+    [
+     "17:27:29",
+     28.3
+    ],
+    [
+     "17:27:30",
+     30.0
+    ],
+    [
+     "17:27:31",
+     33.7
+    ],
+    [
+     "17:27:32",
+     36.8
+    ],
+    [
+     "17:27:33",
+     37.7
+    ],
+    [
+     "17:27:34",
+     36.4
+    ],
+    [
+     "17:27:35",
+     34.4
+    ],
+    [
+     "17:27:36",
+     30.5
+    ],
+    [
+     "17:27:37",
+     24.6
+    ],
+    [
+     "17:27:38",
+     22.3
+    ]
+   ]
+  }
+ },
+ {
+  "track": 104,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": null,
+  "plate_raw": "LEA2945",
+  "plate_conf": 0.491,
+  "t0": 259.112,
+  "t1": 269.028,
+  "measurable": true,
+  "distance_m": 38.48,
+  "duration_s": 7.6,
+  "speed_kmh": 18.2,
+  "error_kmh": 1.0,
+  "peak_1s_kmh": 32.0,
+  "sigma_cal_kmh": 0.49,
+  "sigma_meas_kmh": 0.13,
+  "zone_t0": 259.51,
+  "zone_t1": 267.11,
+  "n_obs": 93,
+  "tag": "",
+  "plate_distance": 99,
+  "score": 1.0,
+  "clock_t0": "17:30:12",
+  "clock_t1": "17:30:22",
+  "gt": {
+   "track": 104,
+   "clock_start": "17:30:12.950",
+   "clock_end": "17:30:20.550",
+   "duration_s": 7.600000000000023,
+   "estimate_kmh": 18.2,
+   "error_bar_kmh": 1.0,
+   "gps_kmh": 11.8,
+   "error_kmh": 6.4,
+   "gps_range_kmh": [
+    10.6,
+    13.4
+   ],
+   "within_error_bar": false,
+   "gps_series": [
+    [
+     "17:30:12",
+     23.5
+    ],
+    [
+     "17:30:13",
+     17.8
+    ],
+    [
+     "17:30:14",
+     14.6
+    ],
+    [
+     "17:30:15",
+     11.4
+    ],
+    [
+     "17:30:16",
+     11.0
+    ],
+    [
+     "17:30:17",
+     11.0
+    ],
+    [
+     "17:30:18",
+     11.6
+    ],
+    [
+     "17:30:19",
+     10.5
+    ],
+    [
+     "17:30:20",
+     9.9
+    ],
+    [
+     "17:30:21",
+     7.2
+    ]
+   ]
+  }
+ },
+ {
+  "track": 131,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": null,
+  "plate_raw": "LEA2940",
+  "plate_conf": 0.407,
+  "t0": 300.858,
+  "t1": 309.415,
+  "measurable": true,
+  "distance_m": 28.04,
+  "duration_s": 5.92,
+  "speed_kmh": 17.1,
+  "error_kmh": 2.6,
+  "peak_1s_kmh": 31.6,
+  "sigma_cal_kmh": 1.28,
+  "sigma_meas_kmh": 0.14,
+  "zone_t0": 302.7,
+  "zone_t1": 308.62,
+  "n_obs": 75,
+  "tag": "",
+  "plate_distance": 99,
+  "score": 1.0,
+  "clock_t0": "17:30:54",
+  "clock_t1": "17:31:02",
+  "gt": {
+   "track": 131,
+   "clock_start": "17:30:56.140",
+   "clock_end": "17:31:02.060",
+   "duration_s": 5.920000000000016,
+   "estimate_kmh": 17.1,
+   "error_bar_kmh": 2.6,
+   "gps_kmh": 0.0,
+   "error_kmh": 17.1,
+   "gps_range_kmh": [
+    0.0,
+    0.0
+   ],
+   "within_error_bar": false,
+   "gps_series": [
+    [
+     "17:30:56",
+     0.0
+    ],
+    [
+     "17:30:57",
+     0.0
+    ],
+    [
+     "17:30:58",
+     0.0
+    ],
+    [
+     "17:30:59",
+     0.0
+    ],
+    [
+     "17:31:00",
+     0.0
+    ],
+    [
+     "17:31:01",
+     0.0
+    ],
+    [
+     "17:31:02",
+     0.0
+    ],
+    [
+     "17:31:03",
+     0.0
+    ]
+   ]
+  }
+ },
+ {
+  "track": 133,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": null,
+  "plate_raw": "VS3355",
+  "plate_conf": 0.227,
+  "t0": 307.175,
+  "t1": 314.373,
+  "measurable": true,
+  "distance_m": 14.58,
+  "duration_s": 3.04,
+  "speed_kmh": 17.3,
+  "error_kmh": 3.9,
+  "peak_1s_kmh": 23.8,
+  "sigma_cal_kmh": 1.95,
+  "sigma_meas_kmh": 0.15,
+  "zone_t0": 309.33,
+  "zone_t1": 312.37,
+  "n_obs": 39,
+  "tag": "",
+  "plate_distance": 99,
+  "score": 1.0,
+  "clock_t0": "17:31:00",
+  "clock_t1": "17:31:07",
+  "gt": {
+   "track": 133,
+   "clock_start": "17:31:02.770",
+   "clock_end": "17:31:05.810",
+   "duration_s": 3.0400000000000205,
+   "estimate_kmh": 17.3,
+   "error_bar_kmh": 3.9,
+   "gps_kmh": 0.0,
+   "error_kmh": 17.3,
+   "gps_range_kmh": [
+    0.0,
+    0.1
+   ],
+   "within_error_bar": false,
+   "gps_series": [
+    [
+     "17:31:02",
+     0.0
+    ],
+    [
+     "17:31:03",
+     0.0
+    ],
+    [
+     "17:31:04",
+     0.0
+    ],
+    [
+     "17:31:05",
+     0.0
+    ],
+    [
+     "17:31:06",
+     0.0
+    ]
+   ]
+  }
+ },
+ {
+  "track": 164,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": null,
+  "plate_raw": "ECY205",
+  "plate_conf": 0.345,
+  "t0": 367.155,
+  "t1": 380.111,
+  "measurable": true,
+  "distance_m": 35.78,
+  "duration_s": 5.76,
+  "speed_kmh": 22.4,
+  "error_kmh": 1.2,
+  "peak_1s_kmh": 39.3,
+  "sigma_cal_kmh": 0.59,
+  "sigma_meas_kmh": 0.19,
+  "zone_t0": 368.99,
+  "zone_t1": 374.75,
+  "n_obs": 70,
+  "tag": "",
+  "plate_distance": 99,
+  "score": 1.0,
+  "clock_t0": "17:32:00",
+  "clock_t1": "17:32:13",
+  "gt": {
+   "track": 164,
+   "clock_start": "17:32:02.430",
+   "clock_end": "17:32:08.190",
+   "duration_s": 5.759999999999991,
+   "estimate_kmh": 22.4,
+   "error_bar_kmh": 1.2,
+   "gps_kmh": 40.3,
+   "error_kmh": -17.9,
+   "gps_range_kmh": [
+    39.2,
+    40.3
+   ],
+   "within_error_bar": false,
+   "gps_series": [
+    [
+     "17:32:02",
+     32.5
+    ],
+    [
+     "17:32:03",
+     37.7
+    ],
+    [
+     "17:32:04",
+     40.8
+    ],
+    [
+     "17:32:05",
+     43.5
+    ],
+    [
+     "17:32:06",
+     43.9
+    ],
+    [
+     "17:32:07",
+     41.0
+    ],
+    [
+     "17:32:08",
+     34.5
+    ],
+    [
+     "17:32:09",
+     28.6
+    ]
+   ]
+  }
+ },
+ {
+  "track": 183,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": "DL2752",
+  "plate_raw": "DL2752",
+  "plate_conf": 0.525,
+  "t0": 406.342,
+  "t1": 413.539,
+  "measurable": true,
+  "distance_m": 28.98,
+  "duration_s": 6.24,
+  "speed_kmh": 16.7,
+  "error_kmh": 1.8,
+  "peak_1s_kmh": 23.5,
+  "sigma_cal_kmh": 0.9,
+  "sigma_meas_kmh": 0.13,
+  "zone_t0": 406.66,
+  "zone_t1": 412.9,
+  "n_obs": 57,
+  "tag": "",
+  "plate_distance": 6,
+  "score": 1.0,
+  "clock_t0": "17:32:39",
+  "clock_t1": "17:32:46",
+  "gt": {
+   "track": 183,
+   "clock_start": "17:32:40.100",
+   "clock_end": "17:32:46.340",
+   "duration_s": 6.239999999999952,
+   "estimate_kmh": 16.7,
+   "error_bar_kmh": 1.8,
+   "gps_kmh": 32.0,
+   "error_kmh": -15.3,
+   "gps_range_kmh": [
+    29.4,
+    34.3
+   ],
+   "within_error_bar": false,
+   "gps_series": [
+    [
+     "17:32:40",
+     38.5
+    ],
+    [
+     "17:32:41",
+     36.9
+    ],
+    [
+     "17:32:42",
+     35.4
+    ],
+    [
+     "17:32:43",
+     33.0
+    ],
+    [
+     "17:32:44",
+     31.5
+    ],
+    [
+     "17:32:45",
+     27.8
+    ],
+    [
+     "17:32:46",
+     23.6
+    ],
+    [
+     "17:32:47",
+     20.8
+    ]
+   ]
+  }
+ },
+ {
+  "track": 192,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": null,
+  "plate_raw": null,
+  "plate_conf": 0.0,
+  "t0": 417.938,
+  "t1": 419.777,
+  "measurable": false,
+  "distance_m": 0.49,
+  "duration_s": 1.2,
+  "plate_distance": 99,
+  "score": 1.0,
+  "clock_t0": "17:32:51",
+  "clock_t1": "17:32:53",
+  "gt": null
+ },
+ {
+  "track": 199,
+  "cls": "car",
+  "body": "small hatchback",
+  "colour": "grey",
+  "plate": null,
+  "plate_raw": null,
+  "plate_conf": 0.0,
+  "t0": 444.009,
+  "t1": 453.766,
+  "measurable": false,
+  "distance_m": 4.75,
+  "duration_s": 9.12,
+  "plate_distance": 99,
+  "score": 1.0,
+  "clock_t0": "17:33:17",
+  "clock_t1": "17:33:27",
+  "gt": null
+ }
+]
