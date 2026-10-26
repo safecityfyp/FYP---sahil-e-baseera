@@ -1,0 +1,17 @@
+{
+ "id": "muhammmadammar/navspeed-analysis",
+ "title": "navspeed-analysis",
+ "code_file": "navspeed-analysis.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "muhammmadammar/naval-anchorage-speed-data"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "muhammmadammar/navspeed-extract"
+ ]
+}
