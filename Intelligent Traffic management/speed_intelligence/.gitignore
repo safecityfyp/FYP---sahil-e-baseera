@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+results/**/*.mp4
+results/*.log
