@@ -83,6 +83,53 @@ print("done")
 '''
 
 
+RENDER_CELL = r'''
+import os, sys, glob, json, zipfile, datetime as dt, platform, time
+sys.path.insert(0, "/kaggle/working/src")
+import navspeed
+from navspeed.render import render
+from navspeed.config import CAMERA_NAMES
+from navspeed.calibrate import quality
+z = glob.glob("/kaggle/input/**/navspeed_extract.zip", recursive=True)[0]
+RUNS = "/kaggle/tmp_runs"
+zipfile.ZipFile(z).extractall(RUNS)
+RES = "/kaggle/working/src/results"
+os.makedirs(RES, exist_ok=True)
+for path, text in RESULTS.items():
+    os.makedirs(os.path.dirname(os.path.join(RES, path)), exist_ok=True)
+    open(os.path.join(RES, path), "w").write(text)
+refs = json.load(open(os.path.join(RES, "reference_tracks.json")))
+OUT = "/kaggle/working/annotated"
+os.makedirs(OUT, exist_ok=True)
+videos = {os.path.splitext(os.path.basename(v))[0].replace(" ", "_"): v for v in glob.glob("/kaggle/input/**/*.mp4", recursive=True)}
+manifest = dict(navspeed_version=navspeed.__version__, git_commit=GIT_COMMIT, built=dt.datetime.utcnow().isoformat() + "Z",
+                python=platform.python_version(), videos={})
+for name in sorted(videos):
+    run = os.path.join(RUNS, name)
+    if not os.path.isdir(run):
+        continue
+    meta = json.load(open(os.path.join(run, "meta.json")))
+    cal_path = os.path.join(RES, name, "calibration.json")
+    notice = ""
+    if os.path.exists(cal_path):
+        q = quality(json.load(open(cal_path)))
+        if not q["passed"]:
+            notice = "Calibration failed the quality gate (" + "; ".join(q["reasons"]) + "): tracking only, no speeds"
+    t = time.time()
+    out = render(videos[name], run, os.path.join(RES, name, "speeds.csv"), os.path.join(OUT, name + "_annotated.mp4"),
+                 camera=CAMERA_NAMES.get(name, name), osd_start=meta["osd_start"], highlight=refs.get(name, []),
+                 notice=notice)
+    manifest["videos"][name] = dict(output=os.path.basename(out), osd_start=meta["osd_start"], detector=meta["detector"],
+                                    seconds=round(time.time() - t), notice=notice or None)
+    print(name, manifest["videos"][name], flush=True)
+json.dump(manifest, open(os.path.join(OUT, "manifest.json"), "w"), indent=1)
+import shutil
+shutil.copytree(RES, "/kaggle/working/results", dirs_exist_ok=True)
+shutil.rmtree("/kaggle/working/src", ignore_errors=True)
+print("done")
+'''
+
+
 def cell(src, kind="code"):
     c = {"cell_type": kind, "metadata": {}, "source": src}
     if kind == "code":
@@ -97,7 +144,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", nargs="*", default=[])
     ap.add_argument("--max-seconds", type=float, default=None)
-    ap.add_argument("--mode", choices=["extract", "analysis"], default="extract")
+    ap.add_argument("--mode", choices=["extract", "analysis", "render"], default="extract")
     ap.add_argument("--boot", type=int, default=12)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -113,6 +160,18 @@ def main():
                       repr(json.dumps(files)) + ")\nfor n, s in FILES.items():\n    open('/kaggle/working/src/navspeed/' + n, 'w').write(s)\nprint(sorted(FILES))"))
     if a.mode == "extract":
         cells.append(cell(RUN_CELL.replace("__ONLY__", repr(a.only)).replace("__MAXS__", repr(a.max_seconds))))
+    elif a.mode == "render":
+        import subprocess
+        res_dir = os.path.join(HERE, "..", "results")
+        results = {}
+        for root, _, names in os.walk(res_dir):
+            for n in names:
+                if n.endswith((".csv", ".json")):
+                    rel = os.path.relpath(os.path.join(root, n), res_dir).replace(os.sep, "/")
+                    with open(os.path.join(root, n), encoding="utf-8") as f:
+                        results[rel] = f.read()
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=HERE).stdout.strip()
+        cells.append(cell("import json\nRESULTS = json.loads(" + repr(json.dumps(results)) + ")\nGIT_COMMIT = " + repr(commit) + "\n" + RENDER_CELL))
     else:
         with open(os.path.join(HERE, "..", "run_analysis.py"), encoding="utf-8") as f:
             ra = f.read()
@@ -125,7 +184,7 @@ def main():
             "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_internet": True,
             "machine_shape": "NvidiaTeslaT4", "dataset_sources": [f"{a.user}/naval-anchorage-speed-data"],
             "competition_sources": [], "kernel_sources": []}
-    if a.mode == "analysis":
+    if a.mode in ("analysis", "render"):
         meta.update(enable_gpu=False, kernel_sources=[f"{a.user}/navspeed-extract"])
         meta.pop("machine_shape")
     with open(os.path.join(a.out, "kernel-metadata.json"), "w") as f:
