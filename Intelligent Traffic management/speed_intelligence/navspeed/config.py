@@ -47,3 +47,12 @@ SPEED = dict(
     accel_sigma=2.5,             # m/s^2, process noise of the constant-acceleration smoother
     tag_limit_kmh=30.0,
 )
+
+# Display names for the test videos (camera id and name from the SafeCity master camera list).
+CAMERA_NAMES = {
+    "A2-D7_10Min_QSChowk": "A2-D7 S Chowk to Q Chowk",
+    "A2D2_JapanExit3Min": "A2-D2 Japan exit",
+    "A2D4_Japan_10Min": "A2-D4 Japan gate entry",
+    "A4-CH8-3MIN": "A4-CH8 Main gate exit inside",
+    "A4CH6_3MIN": "A4-CH6 Main gate approach",
+}
