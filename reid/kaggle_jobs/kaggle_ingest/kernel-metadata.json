@@ -1,0 +1,13 @@
+{
+ "id": "muhammmadammar/naval-oct9-cultus-windows",
+ "title": "naval-oct9-cultus-windows",
+ "code_file": "ingest.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}
