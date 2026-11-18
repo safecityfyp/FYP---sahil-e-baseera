@@ -1,0 +1,57 @@
+# ===== CELL 1 =====
+from google.colab import drive, userdata
+drive.mount('/content/drive')
+import os
+os.environ['KAGGLE_API_TOKEN'] = userdata.get('KAGGLE_API_TOKEN')   # the KGAT_... token
+os.environ['KAGGLE_USERNAME'] = 'muhammmadammar'
+!pip -q install kaggle
+SRC = '/content/drive/MyDrive/New Data Oct 16(1.5hrs)'   # edit if your path differs
+NVRS = ['A1','A2','a3','A4','B1','B2','B3','B4','C1','C2','C3','C4']
+print(sorted(os.listdir(SRC)))
+
+# ===== CELL 2 =====
+import subprocess, json, csv, re, shutil
+from pathlib import Path
+OUT = Path('/content/out')
+
+def probe(p):
+    j = json.loads(subprocess.run(['ffprobe','-v','quiet','-show_entries','stream=codec_type,codec_name,width,height,avg_frame_rate:format=duration','-of','json',str(p)],capture_output=True,text=True).stdout or '{}')
+    v = [s for s in j.get('streams',[]) if s.get('codec_type')=='video'] or [{}]
+    return dict(codec=v[0].get('codec_name'), width=v[0].get('width'), height=v[0].get('height'), fps=v[0].get('avg_frame_rate'), duration_s=round(float(j.get('format',{}).get('duration') or 0),1))
+
+def camera_id(nvr, name):
+    m = re.match(r'NVR_ch(\d+)_main_(\d{14})', name) or re.match(r'(D|Ch)(\d+)_(\d{14})', name)
+    if not m: return None, None
+    if name.startswith('NVR_ch'): return f'{nvr.upper()}-CH{int(m.group(1))}', m.group(2)
+    pre = 'D' if name.startswith('D') else 'CH'
+    return f'{nvr.upper()}-{pre}{int(m.group(2))}', m.group(3)
+
+def build(nvr):
+    src, dst = Path(SRC)/nvr, OUT/nvr
+    shutil.rmtree(dst, ignore_errors=True); dst.mkdir(parents=True)
+    rows = []
+    for f in sorted(src.iterdir()):
+        if f.suffix.lower() == '.txt': shutil.copy(f, dst/f.name); continue
+        if f.suffix.lower() != '.mp4': continue
+        o = dst/f.name
+        imkh = open(f,'rb').read(4) == b'IMKH'
+        if imkh:   # Hikvision private header + MPEG-PS: remux to MP4, no re-encode
+            subprocess.run(['ffmpeg','-v','error','-y','-fflags','+genpts','-skip_initial_bytes','40','-f','mpeg','-i',str(f),'-map','0:v:0','-c','copy','-movflags','+faststart',str(o)])
+        else:
+            subprocess.run(['ffmpeg','-v','error','-y','-i',str(f),'-map','0:v:0','-c','copy','-movflags','+faststart',str(o)])
+        cam, start = camera_id(nvr, f.name)
+        rows.append(dict(file=f.name, camera=cam, start=start, source_format='hik-ps' if imkh else 'mp4', size_mb=round(o.stat().st_size/1e6,1), **probe(o)))
+        print(nvr, f.name, rows[-1]['duration_s'], 's')
+    with open(dst/'catalogue.csv','w',newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    slug = f"naval-oct9-{nvr.lower()}"
+    json.dump({'title': f'Naval Anchorage 9 Oct {nvr.upper()}', 'id': f"{os.environ['KAGGLE_USERNAME']}/{slug}", 'licenses': [{'name': 'other'}]}, open(dst/'dataset-metadata.json','w'))
+    r = subprocess.run(['kaggle','datasets','create','-p',str(dst),'--dir-mode','skip'], capture_output=True, text=True)   # private by default
+    print(r.stdout[-400:], r.stderr[-400:])
+    shutil.rmtree(dst)
+
+# ===== CELL 3 =====
+for nvr in NVRS:
+    try: build(nvr)
+    except Exception as e: print('FAILED', nvr, e)
+
