@@ -1,0 +1,48 @@
+
+[2026-11-22T15:55:23.720042+05:00] START D:\Oc16CCTV\SafeCity-Vehicle-ReID\.ModelForRun\.venv\Scripts\python.exe D:\RE-ID\mtmc_standalone.py all --nvrs c1,c2 --gpus 0 --per-gpu 3 --assoc-gpu 0
+43 files, 37 to do
+[gpu0] C1-D05_20261009160249 124 tracklets (119 moving) 16035fr 600s
+[gpu0] C1-D05_20261009165616 111 tracklets (106 moving) 18430fr 665s
+[gpu0] C1-D04_20261009160320 605 tracklets (546 moving) 40791fr 1370s
+[gpu0] C1-D06_20261009161351 9 tracklets (7 moving) 20183fr 1027s
+[gpu0] C1-D05_20261009175742 114 tracklets (82 moving) 25419fr 1184s
+[gpu0] C1-D06_20261009172108 25 tracklets (10 moving) 22903fr 1145s
+[gpu0] C1-D07_20261009154018 165 tracklets (165 moving) 22518fr 1174s
+[gpu0] C1-D07_20261009165522 162 tracklets (158 moving) 23687fr 1243s
+[gpu0] C1-D08_20261009155815 276 tracklets (271 moving) 13491fr 836s
+[gpu0] C1-D08_20261009164313 237 tracklets (231 moving) 13501fr 917s
+[gpu0] C1-D08_20261009172813 240 tracklets (230 moving) 13520fr 939s
+[gpu0] C1-D09_20261009160832 42 tracklets (41 moving) 13491fr 877s
+[gpu0] C1-D09_20261009165330 29 tracklets (28 moving) 13501fr 987s
+[gpu0] C1-D09_20261009173830 87 tracklets (45 moving) 13527fr 990s
+[gpu0] C2-D02_20261009160351 264 tracklets (95 moving) 24411fr 1780s
+[gpu0] C2-D02_20261009172512 191 tracklets (182 moving) 24980fr 1819s
+[gpu0] C2-D01_20261009151253 956 tracklets (830 moving) 58432fr 3538s
+[gpu0] C2-D03_20261009152904 186 tracklets (186 moving) 18285fr 1369s
+[gpu0] C2-D03_20261009163001 217 tracklets (214 moving) 18520fr 1392s
+[gpu0] C2-D04_20261009161217 130 tracklets (128 moving) 12484fr 1180s
+[gpu0] C2-D03_20261009173145 237 tracklets (228 moving) 22764fr 1533s
+[gpu0] C2-D04_20261009165354 178 tracklets (178 moving) 14268fr 1492s
+[gpu0] C2-D05_20261009161053 191 tracklets (184 moving) 18030fr 2057s
+[gpu0] C2-D04_20261009174127 264 tracklets (249 moving) 22339fr 2690s
+[gpu0] C2-D05_20261009171059 256 tracklets (248 moving) 20794fr 2784s
+[gpu0] C2-D06_20261009155930 209 tracklets (205 moving) 18544fr 2187s
+[gpu0] C2-D07_20261009160325 106 tracklets (102 moving) 13600fr 1801s
+[gpu0] C2-D06_20261009170118 256 tracklets (249 moving) 20923fr 2637s
+[gpu0] C2-D07_20261009164845 117 tracklets (116 moving) 14468fr 1578s
+[gpu0] C2-D07_20261009164845 73 tracklets (73 moving) 8660fr 1178s
+[gpu0] C2-D07_20261009173658 187 tracklets (180 moving) 21703fr 2210s
+[gpu0] C2-D08_20261009154856 99 tracklets (97 moving) 16680fr 2273s
+[gpu0] C2-D08_20261009164432 95 tracklets (66 moving) 17668fr 2866s
+[gpu0] C2-D08_20261009174326 131 tracklets (125 moving) 23511fr 2502s
+[gpu0] C2-D09_20261009155259 117 tracklets (117 moving) 13221fr 1951s
+[gpu0] C2-D09_20261009163703 119 tracklets (117 moving) 13221fr 2226s
+[gpu0] C2-D09_20261009172107 137 tracklets (135 moving) 13232fr 2043s
+6940 moving tracklets
+knn 2048/6940
+knn 4096/6940
+knn 6144/6940
+knn 6940/6940
+303 cross-camera identities (260 span >1 NVR) -> identities.csv
+61 sheets -> D:\RE-ID\mtmc_run_c1_c2\sheets
+[2026-11-22T21:49:31.983967+05:00] END returncode=0

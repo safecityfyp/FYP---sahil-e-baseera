@@ -1,0 +1,88 @@
+{
+  "started": "2026-11-22T15:55:23.720042+05:00",
+  "finished": "2026-11-22T21:49:31.983967+05:00",
+  "elapsed_hours": 5.9023,
+  "sample_interval_seconds": 10,
+  "samples": 2109,
+  "process_return_code": 0,
+  "metrics": {
+    "cpu_percent": {
+      "average": 15.974,
+      "median": 14.8,
+      "peak": 72.5,
+      "minimum": 3.6
+    },
+    "ram_used_gb": {
+      "average": 22.3,
+      "median": 21.48,
+      "peak": 28.987,
+      "minimum": 13.206
+    },
+    "ram_percent": {
+      "average": 36.156,
+      "median": 34.8,
+      "peak": 47.0,
+      "minimum": 21.4
+    },
+    "disk_read_mbps": {
+      "average": 1.945,
+      "median": 1.435,
+      "peak": 47.715,
+      "minimum": 0.0
+    },
+    "disk_write_mbps": {
+      "average": 0.334,
+      "median": 0.118,
+      "peak": 34.522,
+      "minimum": 0.014
+    },
+    "gpu0_util_percent": {
+      "average": 1.724,
+      "median": 0.0,
+      "peak": 22.0,
+      "minimum": 0.0
+    },
+    "gpu0_memory_mib": {
+      "average": 1312.881,
+      "median": 1282.0,
+      "peak": 1800.0,
+      "minimum": 1192.0
+    },
+    "gpu0_temperature_c": {
+      "average": 47.243,
+      "median": 46.5,
+      "peak": 55.19,
+      "minimum": 42.56
+    },
+    "gpu0_power_w": {
+      "average": 22.2,
+      "median": 18.87,
+      "peak": 59.83,
+      "minimum": 17.62
+    },
+    "gpu1_util_percent": {
+      "average": 17.448,
+      "median": 14.0,
+      "peak": 98.0,
+      "minimum": 0.0
+    },
+    "gpu1_memory_mib": {
+      "average": 2943.934,
+      "median": 3084.0,
+      "peak": 3084.0,
+      "minimum": 0.0
+    },
+    "gpu1_temperature_c": {
+      "average": 50.008,
+      "median": 48.64,
+      "peak": 80.7,
+      "minimum": 40.48
+    },
+    "gpu1_power_w": {
+      "average": 53.176,
+      "median": 42.18,
+      "peak": 265.03,
+      "minimum": 1.73
+    }
+  }
+}
