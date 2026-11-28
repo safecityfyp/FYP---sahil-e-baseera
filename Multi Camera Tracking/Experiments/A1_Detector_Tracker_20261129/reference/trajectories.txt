@@ -1,0 +1,55 @@
+# window local-identity class condition followed by window-relative second,x-percent,y-percent triples.
+# References are read from original CCTV contact sheets, with detector overlays hidden.
+A1_CH10_01 black-curb car parked 9,67,37 17,67,37 25,67,37
+A1_CH10_01 hatchback-bend car distant 9,54.5,23 17,54.5,23 25,54.5,23
+# CH10 early right-edge sliver excluded in the class audit because only a narrow part of the body was visible.
+A1_CH10_02 blue-two-up motorcycle moving 32,5.5,58 33,34.5,47 34,49,36 35,57.5,31
+A1_CH10_02 black-curb car parked 32,67,37 33,67,37 34,67,37 35,67,37
+A1_CH01_03 green-rider motorcycle moving 39.6,60.5,25 41,62.5,32 42.4,69.5,52
+A1_CH01_03 dark-rider motorcycle distant 39.6,58,21 41,59,24 42.4,61.5,33
+A1_CH01_03 silver-curb car partial 39.6,94,64 41,94,64 42.4,94,64 68,94,64 70,97,72
+A1_CH01_04 white-wagon car moving 23.6,29,64 25,37,46 26.4,42.5,39
+A1_CH01_04 black-crossing motorcycle moving 23.6,53,35 25,65,37 26.4,76,39
+A1_CH01_04 white-curb car partial 23.6,94,56 25,94,56 26.4,94,56
+A1_CH02_05 white-bus bus moving 31.6,68,33 33,83,19 34.4,88.5,16
+A1_CH02_05 gray-curb car parked 31.6,37.5,36 33,37.5,36 34.4,37.5,36
+A1_CH02_05 white-curb car parked 31.6,23,42 33,23,42 34.4,23,42
+A1_CH02_06 loaded-flatbed truck parked 63.6,38,40 65,38,40 66.4,38,40
+A1_CH02_06 dark-rider motorcycle moving 63.6,58,47 65,75.5,29 66.4,82,23
+A1_CH02_06 white-crossover car parked 63.6,10,50 65,10,50 66.4,10,50
+A1_CH03_07 white-hatchback car moving 23.8,66,33 25,71,39 26.2,80,50
+A1_CH03_07 distant-white car distant 23.8,61,14.5 25,61,14.5 26.2,61,14.5
+A1_CH03_08 white-rider motorcycle moving 76.6,35.8,92 77.4,42.5,68.5 78.2,50.5,51.5
+A1_CH03_08 two-up-right motorcycle partial 76.6,98.8,63.6 77.4,87.2,60.8 78.2,74.2,55
+A1_CH05_11 dark-hatchback car color-cast 16,70,53 17,76,66 18,90,88
+A1_CH05_12 white-van-leading car color-cast 8,63,47 9,65,53 10,69,67
+A1_CH05_12 white-flatbed-right truck color-cast 8,77,48 9,82,54 10,90,65
+# At +8s the trailing car is too obscured for unambiguous point assignment. Use its visible body at +9s to +11s.
+A1_CH05_12 white-car-behind car overlap 9,61.7,43 10,62.7,45.5 11,64.2,48.5
+A1_CH06_13 white-sedan-turning car moving 75.8,73,81 77,45,73 78.2,33,60
+A1_CH06_13 silver-hatchback car overlap 75.8,86.5,53 77,86.5,53 78.2,86.5,53
+A1_CH06_13 white-flatbed truck parked 75.8,80,55 77,80,55 78.2,80,55
+A1_CH06_14 white-van-turning car partial 31.8,74,81 33,89,76 34.2,98.5,72
+A1_CH06_14 approaching-bike motorcycle moving 31.8,68,50 33,73.5,56.5 34.2,82.5,68
+A1_CH06_14 shaded-hatchback car parked 31.8,86,53 33,86,53 34.2,86,53
+A1_CH07_15 white-leading car backlit 39.8,43,62 41,42,65 42.2,40.5,68
+A1_CH07_15 black-crossing car backlit 39.8,36,60 41,41,56 42.2,45.5,54
+A1_CH07_15 center-bike motorcycle backlit 39.8,52,54.5 41,50.5,56 42.2,50,57.5
+A1_CH07_16 silver-slow-turn car backlit 23.8,33,72 25,32,74 26.2,30.5,76
+A1_CH07_16 black-curb-bike motorcycle backlit 23.8,32.3,61 25,32.2,61 26.2,32.3,61
+A1_CH07_16 orange-parked-bike motorcycle parked 23.8,81,92 25,81,92 26.2,81,92
+A1_CH01_truck decorated-truck truck moving 20,53,18 23.8,56.2,27 26.8,87,65
+# At +26.8s the truck fully hides the curbside hatchback. Use the visible +17s view as the third check.
+A1_CH01_truck black-curb-hatchback car overlap 17,93,49 20,93,49 23.8,93,49
+A1_CH03_truck decorated-truck truck moving 25,11,62 27,18,55 29,31,42 33,41,24
+A1_CH01_04 white-sedan-away car partial 51.8,9,96 53,27,73 54.2,44,51
+A1_CH01_04 red-approaching motorcycle moving 51.8,29.5,40 53,29,42 54.2,28.7,43.5
+A1_CH02_05 dark-foreground-rider motorcycle moving 7.8,35,61 9,71.4,32 10.2,82,23
+A1_CH02_06 beige-rider motorcycle moving 75.8,49,54 77,75,33 78.2,84,24
+A1_CH02_06 white-rider motorcycle overlap 75.8,56.2,39 77,72,27 78.2,80,22
+A1_CH03_08 white-trailing car moving 39.8,56,20.5 41,58.5,23.5 42.2,62,29.5
+A1_CH03_08 small-approaching motorcycle distant 39.8,61.3,20.6 41,63.1,23 42.2,64.9,26.7
+A1_CH05_11 silver-hatchback car color-cast 8,63,47 9,64,49 10,65,51
+A1_CH05_12 white-hatchback-front car color-cast 39.8,65,51 41,68,58 42.2,77,80
+A1_CH06_13 white-two-up motorcycle partial 7.8,50.7,98 9,40,76 10.2,36.5,63
+A1_CH06_13 dark-rider motorcycle moving 7.8,36,60 9,39.5,51 10.2,41.5,46
