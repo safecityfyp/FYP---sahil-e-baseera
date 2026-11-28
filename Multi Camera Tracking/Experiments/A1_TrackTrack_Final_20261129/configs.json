@@ -1,0 +1,354 @@
+{
+  "ultralytics": "8.4.63",
+  "tune_cameras": [
+    "A1-CH1",
+    "A1-CH10",
+    "A1-CH2"
+  ],
+  "shared": {
+    "track_high_thresh": 0.25,
+    "track_low_thresh": 0.1,
+    "new_track_thresh": 0.25,
+    "track_buffer": 15,
+    "match_thresh": 0.7,
+    "min_track_len": 3,
+    "with_reid": false,
+    "gmc_method": "none",
+    "model": "auto"
+  },
+  "selected": {
+    "yolo11m": {
+      "preset": "P23",
+      "config": {
+        "track_high_thresh": 0.35,
+        "track_low_thresh": 0.1,
+        "new_track_thresh": 0.4,
+        "track_buffer": 15,
+        "match_thresh": 0.8,
+        "min_track_len": 2,
+        "with_reid": false,
+        "gmc_method": "none",
+        "model": "auto"
+      },
+      "tuning_metrics": {
+        "observed_join": 0,
+        "complete": 12,
+        "split": 0,
+        "tracked_hits": 41,
+        "found": 13,
+        "anchors": 67
+      }
+    },
+    "yolo26m": {
+      "preset": "P15",
+      "config": {
+        "track_high_thresh": 0.25,
+        "track_low_thresh": 0.1,
+        "new_track_thresh": 0.25,
+        "track_buffer": 15,
+        "match_thresh": 0.8,
+        "min_track_len": 2,
+        "with_reid": false,
+        "gmc_method": "none",
+        "model": "auto"
+      },
+      "tuning_metrics": {
+        "observed_join": 0,
+        "complete": 13,
+        "split": 0,
+        "tracked_hits": 48,
+        "found": 17,
+        "anchors": 67
+      }
+    }
+  },
+  "library_yaml": {
+    "tracker_type": "tracktrack",
+    "track_high_thresh": 0.6,
+    "track_low_thresh": 0.25,
+    "new_track_thresh": 0.7,
+    "track_buffer": 30,
+    "match_thresh": 0.7,
+    "lost_match_thr": 0.0,
+    "iou_weight": 0.5,
+    "reid_weight": 0.5,
+    "conf_weight": 0.1,
+    "angle_weight": 0.05,
+    "penalty_p": 0.2,
+    "penalty_q": 0.4,
+    "reduce_step": 0.05,
+    "tai_thr": 0.55,
+    "min_track_len": 3,
+    "gmc_method": "sparseOptFlow",
+    "with_reid": false,
+    "model": "auto"
+  },
+  "grid": {
+    "P01": {
+      "track_high_thresh": 0.2,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.2,
+      "track_buffer": 5,
+      "match_thresh": 0.7,
+      "min_track_len": 2,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P02": {
+      "track_high_thresh": 0.2,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.2,
+      "track_buffer": 5,
+      "match_thresh": 0.7,
+      "min_track_len": 3,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P03": {
+      "track_high_thresh": 0.2,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.2,
+      "track_buffer": 5,
+      "match_thresh": 0.8,
+      "min_track_len": 2,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P04": {
+      "track_high_thresh": 0.2,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.2,
+      "track_buffer": 5,
+      "match_thresh": 0.8,
+      "min_track_len": 3,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P05": {
+      "track_high_thresh": 0.2,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.2,
+      "track_buffer": 15,
+      "match_thresh": 0.7,
+      "min_track_len": 2,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P06": {
+      "track_high_thresh": 0.2,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.2,
+      "track_buffer": 15,
+      "match_thresh": 0.7,
+      "min_track_len": 3,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P07": {
+      "track_high_thresh": 0.2,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.2,
+      "track_buffer": 15,
+      "match_thresh": 0.8,
+      "min_track_len": 2,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P08": {
+      "track_high_thresh": 0.2,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.2,
+      "track_buffer": 15,
+      "match_thresh": 0.8,
+      "min_track_len": 3,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P09": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 5,
+      "match_thresh": 0.7,
+      "min_track_len": 2,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P10": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 5,
+      "match_thresh": 0.7,
+      "min_track_len": 3,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P11": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 5,
+      "match_thresh": 0.8,
+      "min_track_len": 2,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P12": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 5,
+      "match_thresh": 0.8,
+      "min_track_len": 3,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P13": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 15,
+      "match_thresh": 0.7,
+      "min_track_len": 2,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P14": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 15,
+      "match_thresh": 0.7,
+      "min_track_len": 3,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P15": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 15,
+      "match_thresh": 0.8,
+      "min_track_len": 2,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P16": {
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.25,
+      "track_buffer": 15,
+      "match_thresh": 0.8,
+      "min_track_len": 3,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P17": {
+      "track_high_thresh": 0.35,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.4,
+      "track_buffer": 5,
+      "match_thresh": 0.7,
+      "min_track_len": 2,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P18": {
+      "track_high_thresh": 0.35,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.4,
+      "track_buffer": 5,
+      "match_thresh": 0.7,
+      "min_track_len": 3,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P19": {
+      "track_high_thresh": 0.35,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.4,
+      "track_buffer": 5,
+      "match_thresh": 0.8,
+      "min_track_len": 2,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P20": {
+      "track_high_thresh": 0.35,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.4,
+      "track_buffer": 5,
+      "match_thresh": 0.8,
+      "min_track_len": 3,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P21": {
+      "track_high_thresh": 0.35,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.4,
+      "track_buffer": 15,
+      "match_thresh": 0.7,
+      "min_track_len": 2,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P22": {
+      "track_high_thresh": 0.35,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.4,
+      "track_buffer": 15,
+      "match_thresh": 0.7,
+      "min_track_len": 3,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P23": {
+      "track_high_thresh": 0.35,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.4,
+      "track_buffer": 15,
+      "match_thresh": 0.8,
+      "min_track_len": 2,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    },
+    "P24": {
+      "track_high_thresh": 0.35,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.4,
+      "track_buffer": 15,
+      "match_thresh": 0.8,
+      "min_track_len": 3,
+      "with_reid": false,
+      "gmc_method": "none",
+      "model": "auto"
+    }
+  },
+  "inputs": "cached post-NMS vehicle boxes",
+  "lost_recovery": "cached boxes only"
+}
