@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A1–A4 Re-ID pilot gallery review</title>
+<style>/*__STYLE__*/ .known{margin:7px 0;padding:6px 8px;background:#e1eced;border-radius:4px;color:#274c50;font-size:14px}</style></head><body><main>
+<header><h1>A1–A4 Re-ID pilot gallery review</h1><p>Each query has one previously verified cross-camera match. Review only the new candidates. Compare the physical vehicle and choose <strong>Same vehicle</strong>, <strong>Different vehicle</strong>, or <strong>Uncertain</strong>. A matching paint color and model are insufficient to prove identity.</p><p>Mark whether a candidate has at least one clear enough view for appearance matching. For motorcycles, choose Uncertain when different clothing is your only evidence. The images shown here are original crops for verification.</p></header>
+<div class="toolbar"><span id="progress" aria-live="polite"></span><button id="download" type="button">Export gallery review CSV</button></div><div id="cases"></div>
+<footer>The candidate list will be checked before any scoring. Image links open native crops.</footer></main>
+<script>
+const cases=/*__DATA__*/;
+const storeKey='safecity-a1-a4-gallery-pilot-v1';let saved={};let canSave=true;
+try{saved=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{canSave=false}
+const clock=t=>`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
+function view(v,title){
+ const photos=v.images.map(im=>`<figure><a href="${im.path}" target="_blank"><img loading="lazy" src="${im.path}" alt="${v.camera} ${v.kind} crop"></a><figcaption>${clock(im.elapsed)} into clip</figcaption></figure>`).join('');
+ return `<h3>${title} · ${v.camera}</h3><small>${v.site} · local track ${v.track}</small><div class="photos">${photos}</div><a href="${v.source}#t=${Math.max(0,v.elapsed-3)},${v.elapsed+4}" target="_blank">Open source video</a>`;
+}
+function entry(item,i){
+ const id=item.id;
+ const state=item.review_status;
+ const fields=state==='needs_review'?`<label for="${id}-decision">Physical vehicle match</label><select id="${id}-decision" data-field="decision"><option value="">Choose a result</option><option value="same">Same vehicle</option><option value="different">Different vehicle</option><option value="uncertain">Uncertain</option></select><label for="${id}-quality">Best crop for Re-ID</label><select id="${id}-quality" data-field="crop_quality"><option value="">Choose a result</option><option value="usable">Usable crop</option><option value="partial">Too partial</option><option value="blurry">Too blurry or small</option><option value="uncertain">Uncertain</option></select><label for="${id}-note">Notes</label><textarea id="${id}-note" data-field="notes" rows="2" placeholder="Optional"></textarea>`:`<p class="known">Previously verified ${state==='verified_same'?'same vehicle':'different vehicle'}</p>`;
+ return `<section class="match" data-entry="${id}">${view(item.sighting,'Gallery '+(i+1))}${fields}</section>`;
+}
+document.getElementById('cases').innerHTML=cases.map(c=>`<article><h2>${c.id} · ${c.vehicle_class}</h2><div class="compare"><section class="sighting">${view(c.query,'Query')}</section><div>${c.gallery.map(entry).join('')}</div></div></article>`).join('');
+const targets=cases.flatMap(c=>c.gallery.filter(item=>item.review_status==='needs_review').map(item=>({c,item})));
+function progress(){document.getElementById('progress').textContent=`${targets.filter(({item})=>saved[item.id]?.decision&&saved[item.id]?.crop_quality).length} of ${targets.length} new candidates reviewed · ${canSave?'saves in this browser':'export before closing'}`}
+document.querySelectorAll('[data-field]').forEach(input=>{const id=input.closest('[data-entry]').dataset.entry;const field=input.dataset.field;input.value=saved[id]?.[field]||'';input.addEventListener('input',()=>{(saved[id]??={})[field]=input.value;try{localStorage.setItem(storeKey,JSON.stringify(saved))}catch{canSave=false}progress()})});
+document.getElementById('download').onclick=()=>{const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';const data=[['gallery_id','query_id','query_camera','query_clip','query_track','candidate_camera','candidate_clip','candidate_track','decision','crop_quality','notes'],...targets.map(({c,item})=>[item.id,c.id,c.query.camera,c.query.clip,c.query.track,item.sighting.camera,item.sighting.clip,item.sighting.track,saved[item.id]?.decision,saved[item.id]?.crop_quality,saved[item.id]?.notes])].map(row=>row.map(q).join(',')).join('\r\n');const link=document.createElement('a');const url=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));link.href=url;link.download='SafeCity_A1_A4_ReID_Gallery_Review.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+progress();
+</script></body></html>
