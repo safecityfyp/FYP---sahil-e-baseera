@@ -1,0 +1,252 @@
+<section id="safecity-a-coverage">
+  <style>
+    #safecity-a-coverage { display:grid; gap:calc(var(--font-size-base, 14px) * .6); color:var(--foreground); }
+    #safecity-a-coverage .sc-map { width:100%; overflow:hidden; display:block; }
+    #safecity-a-coverage .sc-key { gap:.45em 1.2em; }
+    #safecity-a-coverage .sc-key span { display:inline-flex; align-items:center; gap:.4em; }
+    #safecity-a-coverage .sc-key i { display:inline-block; width:1.5em; border-top:3px solid var(--viz-series-1, var(--blue)); }
+    #safecity-a-coverage .sc-key i.sc-reviewed { border-color:var(--viz-series-2, var(--green)); }
+    #safecity-a-coverage .sc-key i.sc-inactive { border-color:var(--muted-foreground); border-top-style:dashed; }
+    #safecity-a-coverage .sc-key i.sc-site { width:.65em; height:.65em; border-radius:50%; border:0; background:var(--foreground); }
+    #safecity-a-coverage .sc-map .sc-roads { stroke:var(--muted-foreground); opacity:.23; fill:none; }
+    #safecity-a-coverage .sc-map .sc-roads.sc-major { opacity:.52; }
+    #safecity-a-coverage .sc-map .sc-link { fill:none; stroke:var(--viz-series-1, var(--blue)); stroke-width:2.6; stroke-linecap:round; }
+    #safecity-a-coverage .sc-map .sc-link.sc-reviewed { stroke:var(--viz-series-2, var(--green)); stroke-width:3.3; }
+    #safecity-a-coverage .sc-map .sc-link.sc-inactive { stroke:var(--muted-foreground); stroke-dasharray:4 3; }
+    #safecity-a-coverage .sc-map .sc-fade { opacity:.2; }
+    #safecity-a-coverage .sc-map .sc-point { fill:var(--foreground); stroke:var(--background); stroke-width:1.4; }
+    #safecity-a-coverage .sc-map .sc-point.sc-selected { fill:var(--viz-series-1, var(--blue)); stroke-width:2; }
+    #safecity-a-coverage .sc-map text { fill:var(--foreground); paint-order:stroke; stroke:var(--background); stroke-width:3; pointer-events:none; }
+    #safecity-a-coverage .sc-map .sc-leader { stroke:var(--muted-foreground); stroke-width:.65; pointer-events:none; opacity:.72; }
+    #safecity-a-coverage .sc-map .sc-geo { stroke:var(--muted-foreground); fill:none; stroke-width:1; }
+    #safecity-a-coverage .sc-map .sc-geo-text { fill:var(--muted-foreground); }
+    #safecity-a-coverage .sc-detail { display:grid; gap:.35em; }
+    #safecity-a-coverage .sc-detail p { overflow-wrap:anywhere; }
+    #safecity-a-coverage .sc-detail table { margin-bottom:0; }
+  </style>
+  <h1>A1–A4 camera coverage</h1>
+  <p class="text-small text-muted" id="sc-a-counts"></p>
+  <div class="viz-controls">
+    <label class="form-label" for="sc-a-site">Inspect a camera site
+      <select class="form-select" id="sc-a-site"></select>
+    </label>
+  </div>
+  <svg class="sc-map" id="sc-a-map" role="img" aria-label="Naval Anchorage road map showing the recorded A1 to A4 camera sites and their direct road links"></svg>
+  <div class="viz-row sc-key text-small" aria-label="Map legend">
+    <span><i class="sc-site"></i>Recorded camera site</span>
+    <span><i></i>Direct road link with indexed tracks at both ends</span>
+    <span><i class="sc-reviewed"></i>Same car verified at both ends</span>
+  </div>
+  <div class="sc-detail" id="sc-a-detail" aria-live="polite"></div>
+  <p class="text-small text-muted">Road geometry © OpenStreetMap contributors</p>
+  <script type="application/json" id="sc-a-data">COVERAGE_DATA</script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script>
+  (() => {
+    const root = document.getElementById("safecity-a-coverage");
+    const get = id => root.querySelector("#" + id);
+    const data = JSON.parse(get("sc-a-data").textContent);
+    const sites = Object.values(data.stations).sort((a,b) => a.id.localeCompare(b.id));
+    const select = get("sc-a-site");
+    const svg = get("sc-a-map");
+    const detail = get("sc-a-detail");
+    const ns = "http://www.w3.org/2000/svg";
+    const short = {
+      S00:"Rehmat Gate", S01:"Main Gate", S02:"New Circular", S22:"A Chowk", S24:"Bridal Room",
+      S33:"Commercial 2 entrance", S34:"Commercial 2", S35:"Japan Gate", S36:"R&S Chowk",
+      S37:"17C", S38:"Graveyard Masjid", S39:"17E / Graveyard", S40:"Mini Market",
+      S41:"Walideen Masjid", S42:"F&S Chowk", S45:"Bhatta Gate"
+    };
+    const mainLabels = new Set(["S00","S01","S22","S24","S34","S35","S36","S39","S42","S45"]);
+    const fmt = new Intl.NumberFormat("en", {maximumFractionDigits:0});
+    const clock = t => t.slice(11,16);
+    const windowLabel = r => r ? clock(r.start) + "–" + clock(r.end) : "None";
+    const other = (e,id) => e.a === id ? e.b : e.a;
+    const el = (name, value, cls) => {
+      const node = document.createElement(name);
+      if(value !== undefined) node.textContent = value;
+      if(cls) node.className = cls;
+      return node;
+    };
+    const shape = (name, attrs, value) => {
+      const node = document.createElementNS(ns,name);
+      for(const [key,val] of Object.entries(attrs)) node.setAttribute(key,val);
+      if(value) node.textContent = value;
+      svg.appendChild(node);
+      return node;
+    };
+    get("sc-a-counts").textContent = "9 October 2026 · " + data.recordings + " recordings · " +
+      data.mapped_channels + " mapped channels at " + sites.length + " sites · " + data.edges.length + " direct road links";
+    select.append(new Option("All recorded sites", ""));
+    for(const station of sites) select.append(new Option(station.id + " · " + station.name, station.id));
+    select.append(new Option("Recorded channels without a mapped site", "unmapped"));
+
+    function table(names, rows) {
+      const wrapper = el("div", undefined, "table-responsive");
+      const output = el("table", undefined, "table");
+      const head = el("thead"), body = el("tbody");
+      const labels = el("tr");
+      for(const name of names) {
+        const h = el("th", name);
+        h.scope = "col";
+        labels.append(h);
+      }
+      head.append(labels);
+      for(const row of rows) {
+        const line = el("tr");
+        for(const item of row) line.append(el("td", item));
+        body.append(line);
+      }
+      output.append(head, body);
+      wrapper.append(output);
+      return wrapper;
+    }
+
+    function renderDetail() {
+      detail.replaceChildren();
+      if(!select.value) {
+        detail.append(el("p", data.channels + " recorded channels · " + data.index_channels + " with indexed car tracks · " +
+          data.unmapped.length + " without mapped sites", "text-small"));
+        return;
+      }
+      if(select.value === "unmapped") {
+        detail.append(table(["Recorded channel","Indexed car tracks"],
+          data.unmapped.map(c => [c.id + " · " + c.name, fmt.format(c.car_tracks)])));
+        return;
+      }
+      const site = data.stations[select.value];
+      const lines = site.channels.map(c => c.id.replace("-"," ") + " (" + c.confidence + ")");
+      detail.append(el("h2",site.id + " · " + site.name));
+      detail.append(el("p", lines.join(" · "), "text-small"));
+      const connected = data.edges.filter(e => e.a === site.id || e.b === site.id);
+      if(!connected.length) {
+        detail.append(el("p","A-only direct road links: 0", "text-small"));
+        return;
+      }
+      detail.append(table(["Direct link","Road","Longest indexed overlap"], connected.map(e => {
+        const id = other(e,site.id);
+        const pair = e.indexed;
+        const mark = e.reviewed_track_pairs ? " · " + e.reviewed_track_pairs + " verified track pairs" : "";
+        return [
+          id + " · " + short[id] + mark,
+          fmt.format(e.meters) + " m · " + fmt.format(e.typical_s) + " s typical",
+          pair ? pair.channels.map(x=>x.replace("-"," ")).join(" / ") + " · " + windowLabel(pair) : "None"
+        ];
+      })));
+      const otherSightings = data.reviewed_cross_site_pairs.filter(e => !e.direct_link && (e.a === site.id || e.b === site.id));
+      if(otherSightings.length) {
+        detail.append(el("p", "Verified sightings at sites without a direct link from here · " +
+          otherSightings.map(e => short[other(e,site.id)]).join(", "), "text-small"));
+      }
+    }
+
+    function draw() {
+      svg.replaceChildren();
+      if(!window.d3) {
+        shape("text",{x:12,y:29},"Road map unavailable");
+        return;
+      }
+      const w = Math.max(svg.clientWidth, 274);
+      const h = Math.max(252, Math.min(480, Math.round(w * .57)));
+      svg.setAttribute("viewBox","0 0 " + w + " " + h);
+      svg.setAttribute("height",h);
+      const features = {type:"MultiPoint", coordinates:sites.map(s => s.coord)};
+      const projection = d3.geoMercator().fitExtent([[28,30],[w-28,h-36]], features);
+      const path = d3.geoPath(projection);
+      const selected = select.value;
+      const relatives = new Set([selected]);
+      for(const edge of data.edges) {
+        if(edge.a === selected || edge.b === selected) relatives.add(other(edge,selected));
+      }
+      const focus = selected && selected !== "unmapped";
+      shape("path",{d:path(data.roads.minor),class:"sc-roads","stroke-width":".7","aria-hidden":"true"});
+      shape("path",{d:path(data.roads.major),class:"sc-roads sc-major","stroke-width":"1.05","aria-hidden":"true"});
+      const sorted = [...data.edges].sort((a,b) => a.reviewed_track_pairs - b.reviewed_track_pairs);
+      for(const edge of sorted) {
+        let cls = "sc-link";
+        if(edge.reviewed_track_pairs) cls += " sc-reviewed";
+        if(!edge.indexed) cls += " sc-inactive";
+        if(focus && edge.a !== selected && edge.b !== selected) cls += " sc-fade";
+        shape("path",{
+          d:path({type:"LineString",coordinates:edge.geometry}), class:cls,
+          "data-tooltip":short[edge.a] + " / " + short[edge.b] + " · " + fmt.format(edge.meters) + " m · " +
+            (edge.indexed ? fmt.format(edge.indexed.seconds/60) + " min indexed overlap" : "No indexed overlap"),
+          "data-link":edge.a + "-" + edge.b
+        });
+      }
+      const dots = sites.map(s => ({s, p:projection(s.coord)}));
+      for(const {s,p} of dots) {
+        let cls = "sc-point";
+        if(s.id === selected) cls += " sc-selected";
+        if(focus && !relatives.has(s.id)) cls += " sc-fade";
+        const circle = shape("circle",{
+          cx:p[0],cy:p[1],r:s.id===selected?7:5, class:cls+" cursor-interaction",
+          "data-tooltip":s.id + " · " + s.name + " · " + s.indexed_channels + " indexed camera channels",
+          "data-site-id":s.id
+        });
+        circle.addEventListener("click",() => choose(s.id,true));
+      }
+      const labeled = [...dots].sort((a,b) => {
+        const rank = s => s.id===selected?0:mainLabels.has(s.id)?1:2;
+        return rank(a.s)-rank(b.s) || a.s.id.localeCompare(b.s.id);
+      });
+      const occupied = [];
+      const positions = [[9,-8],[9,15],[-9,-8],[-9,15],[9,-22],[-9,28],[9,29],[-9,-22],
+          [9,-36],[-9,42],[9,44],[-9,-36],[15,-50],[-15,56],[15,56],[-15,-50]];
+      for(const {s,p} of labeled) {
+        const long = w >= 560 && mainLabels.has(s.id) || s.id === selected && w >= 400;
+        const names = long ? [short[s.id], s.id] : [s.id];
+        let found = false;
+        for(const name of names) {
+          for(const [dx,dy] of positions) {
+            const anchor = dx>0 ? "start" : "end";
+            const xx = p[0]+dx, yy = p[1]+dy;
+            const text = shape("text",{x:xx,y:yy,"text-anchor":anchor,class:"text-small"},name);
+            const box = text.getBBox();
+            const r = {x:box.x-3,y:box.y-2,w:box.width+6,h:box.height+4};
+            const overlap = occupied.some(o=>r.x<o.x+o.w&&r.x+r.w>o.x&&r.y<o.y+o.h&&r.y+r.h>o.y);
+            const hit = dots.some(d=>r.x<d.p[0]+3&&r.x+r.w>d.p[0]-3&&r.y<d.p[1]+3&&r.y+r.h>d.p[1]-3);
+            if(overlap||hit||r.x<2||r.x+r.w>w-3||r.y<2||r.y+r.h>h-19) {
+              text.remove();
+              continue;
+            }
+            if(Math.abs(dy)>20) {
+              const tip = shape("line",{x1:p[0],y1:p[1],x2:xx,y2:yy-4,class:"sc-leader","aria-hidden":"true"});
+              svg.insertBefore(tip,text);
+            }
+            if(focus&&!relatives.has(s.id)) text.classList.add("sc-fade");
+            occupied.push(r);
+            found=true;
+            break;
+          }
+          if(found) break;
+        }
+      }
+      const longitude = sites[0].coord[0], lat = d3.mean(sites,s=>s.coord[1]);
+      const km = projection([longitude+.008983/Math.cos(lat*Math.PI/180),lat])[0]-projection([longitude,lat])[0];
+      shape("path",{d:"M12 "+(h-18)+"v5h"+km+"v-5",class:"sc-geo"});
+      shape("text",{x:12+km/2,y:h-18,"text-anchor":"middle",class:"text-small sc-geo-text"},"1 km");
+      shape("text",{x:w-18,y:h-17,"text-anchor":"end",class:"text-small sc-geo-text"},"N ↑");
+    }
+
+    function choose(id, persist) {
+      if(![...select.options].some(o=>o.value===id)) return;
+      select.value=id;
+      renderDetail();
+      draw();
+      if(persist) window.openai?.setWidgetState?.({
+        modelContent:{site:id||"all",source:"A1–A4 recording inventory"},
+        privateContent:{site:id}
+      })?.catch(()=>{});
+    }
+    select.addEventListener("change",()=>choose(select.value,true));
+    const state = window.openai?.widgetState;
+    choose(state?.privateContent?.site||"",false);
+    window.addEventListener("openai:set_globals",event=>{
+      const value=event.detail?.globals?.widgetState?.privateContent?.site;
+      if(typeof value==="string") choose(value,false);
+    });
+    new ResizeObserver(draw).observe(root.querySelector(".sc-map"));
+  })();
+  </script>
+</section>
