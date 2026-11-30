@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1–A4 shared-gallery identity review</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#152a37;background:#edf3f5;line-height:1.45}
+*{box-sizing:border-box}body{margin:0}main{max-width:1450px;margin:auto;padding:24px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(25px,4vw,36px);margin-bottom:10px}h2{font-size:20px}
+header p{max-width:940px;margin-bottom:7px}.toolbar{position:sticky;top:0;z-index:3;background:#edf3f5;
+ padding:12px 0;border-bottom:1px solid #bdcbd1;display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.toolbar>div{min-width:160px}.toolbar .progress{margin-left:auto;font-size:14px;align-self:center}
+button,select,textarea{font:inherit;border-radius:7px;padding:7px 10px;border:1px solid #859ba6;background:white;color:inherit}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:#13586b;color:white;border-color:#13586b;font-weight:700}
+label{display:block;font-weight:650;margin-bottom:4px}select,textarea{width:100%}textarea{resize:vertical}
+.workspace{display:grid;grid-template-columns:minmax(270px,1fr) minmax(0,2.3fr);gap:16px;margin-top:18px;align-items:start}
+.query{position:sticky;top:90px;background:white;border:1px solid #c5d3d9;border-radius:10px;padding:15px}
+.gallery-title{margin-bottom:8px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gallery-card{background:white;border:1px solid #c5d3d9;border-radius:9px;padding:10px}
+.gallery-card[data-checked="true"]{border:2px solid #15765f;padding:9px;background:#e9f8f3}
+.gallery-card[data-quality]:not([data-quality=""]){border-style:dashed;background:#f6f0e5}
+small{color:#405964;display:block}.photos{display:flex;gap:6px;margin:6px 0;align-items:center;flex-wrap:wrap}
+.photos a{flex:1;min-width:85px}.photos img{display:block;width:100%;object-fit:contain;height:118px;background:#eef2f3;border-radius:5px}
+.query .photos img{height:145px}.row{margin-top:12px}.actions{display:flex;justify-content:space-between;gap:6px;margin-top:12px}
+.check{display:flex;align-items:center;gap:6px;font-weight:600;margin:9px 0 5px}.check input{width:17px;height:17px;margin:0}
+.gallery-card select{font-size:14px;padding:4px 6px}.gallery-card a,.query a{color:#09596e}
+.message{font-size:14px;color:#8b370d;margin-top:6px}.export-note{font-size:14px;margin-top:4px;color:#485f6d}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #075889;outline-offset:2px}
+@media(max-width:800px){main{padding:12px}.workspace{grid-template-columns:1fr}.query{position:relative;top:auto}.toolbar .progress{margin-left:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>A1–A4 shared-gallery identity review</h1>
+<p>Pick a query, then tick every image card that shows the same physical vehicle. Each corridor uses one shared gallery. Choose <strong>No match</strong> only after checking that entire gallery. Use <strong>Uncertain</strong> if a lookalike cannot be ruled out.</p>
+<p>If both crops for a gallery track are unusable or the track mixes vehicles, flag the card once. For duplicates or possible repeats from earlier review rounds, note the other ID if known. Image links open the original crops.</p>
+</header>
+<div class="toolbar">
+<div><label for="cohort">Camera pair</label><select id="cohort"></select></div>
+<div><label for="queryChoice">Query</label><select id="queryChoice"></select></div>
+<div class="progress" id="progress" role="status"></div>
+<button class="primary" type="button" id="export">Export review CSV</button>
+</div>
+<p class="export-note" id="exportNote" role="status"></p>
+<div class="workspace">
+<section class="query" id="query"></section>
+<section aria-label="Shared gallery">
+<div class="gallery-title"><h2>Shared gallery</h2><small id="galleryInfo"></small></div>
+<div class="gallery-grid" id="gallery"></div>
+</section>
+</div>
+</main>
+<script>
+const cohorts = /*__COHORTS__*/;
+const storageKey = 'sc-a1-a4-independent-gallery-20261130-v1';
+let saved = {queries:{}, quality:{}};
+let canSave = true;
+try {saved = JSON.parse(localStorage.getItem(storageKey)) || saved;} catch {canSave=false;}
+let cohort = cohorts[0], selected = 0;
+const byId = id => document.getElementById(id);
+const esc = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"','&quot;');
+const choices = [['','Choose a review outcome'],['match','All matches marked'],['no_match','No match after checking gallery'],['uncertain','Uncertain'],['exclude_query','Exclude query crop or mixed track']];
+const flags = [['','No crop flag'],['partial','Too partial'],['blurry','Too blurry or small'],['mixed_track','Mixed track'],['duplicate','Duplicate track fragment'],['uncertain','Unclear crop or duplicate']];
+const allQueries = cohorts.flatMap(c => c.queries);
+const duplicates = new Map(cohorts.flatMap(c => c.visual_checks.duplicate_fragments || []).map(f => [f.exclude, f]));
+for (const [id] of duplicates) saved.quality[id] ??= "duplicate";
+
+function options(entries, value='') {
+  return entries.map(([id, label]) => '<option value="'+esc(id)+'"'+(id===value?' selected':'')+'>'+esc(label)+'</option>').join('');
+}
+function status() {
+  const complete=allQueries.filter(v=>saved.queries[v.id]?.outcome).length;
+  byId('progress').textContent=complete+' of '+allQueries.length+' queries reviewed · '+(canSave?'saved in this browser':'export before closing');
+}
+function persist() {
+  try {localStorage.setItem(storageKey, JSON.stringify(saved));} catch {canSave=false;}
+  status();
+}
+function getQuery() {
+  const id=cohort.queries[selected].id;
+  return saved.queries[id] ||= {matches:[], outcome:'', notes:''};
+}
+function preview(view) {
+  const photos=view.images.map((im,i)=>'<a href="'+esc(im.path)+'" target="_blank" rel="noopener"><img src="'+esc(im.path)+'" loading="lazy" alt="'+esc(view.id)+' view '+(i+1)+'"></a>').join('');
+  const span='#t='+Math.max(0,view.elapsed-3)+','+(view.elapsed+4);
+  return '<small>'+esc(view.camera)+' · '+esc(view.images[0].stamp.substring(11,19))+'</small><div class="photos">'+photos+'</div><a href="'+esc(view.source)+span+'" target="_blank" rel="noopener">Source video</a>';
+}
+function render() {
+  const view=cohort.queries[selected], state=getQuery();
+  byId('cohort').value=cohort.id;
+  byId('queryChoice').innerHTML=options(cohort.queries.map(v=>[v.id, v.id+' · '+v.images[0].stamp.substring(11,19)]),view.id);
+  const retainedCount = cohort.gallery.filter(g => !saved.quality[g.id]).length;
+  byId('galleryInfo').textContent=cohort.gallery_camera+' · '+retainedCount+' retained tracks · chronological order';
+  const cue=(cohort.visual_checks.match_cues||[]).find(p=>p.query===view.id);
+  const warning=(cohort.visual_checks.query_recheck||[]).find(p=>p.query===view.id);
+  byId('query').innerHTML='<h2>'+esc(view.id)+' query</h2>'+preview(view)
+    +(cue?'<p class="row"><small>Initial crop check · '+esc(cue.gallery)+' · '+esc(cue.basis)+'</small></p>':'')
+    +(warning?'<p class="row"><small>'+esc(warning.basis)+'</small></p>':'')
+    +'<div class="row"><label for="outcome">Review outcome</label><select id="outcome">'+options(choices,state.outcome)+'</select><p class="message" id="queryHint" role="status"></p></div>'
+    +'<div class="row"><label for="notes">Notes</label><textarea id="notes" rows="2">'+esc(state.notes)+'</textarea></div>'
+    +'<div class="actions"><button type="button" id="previous" '+(selected===0?'disabled':'')+'>Previous</button><button type="button" id="next" '+(selected+1===cohort.queries.length?'disabled':'')+'>Next query</button></div>';
+  byId('gallery').innerHTML=cohort.gallery.map(v=>{
+    const quality=saved.quality[v.id] || '', checked=state.matches.includes(v.id);
+    return '<article class="gallery-card" data-card="'+esc(v.id)+'" data-checked="'+checked+'" data-quality="'+esc(quality)+'">'
+      +'<h3>'+esc(v.id)+'</h3>'+preview(v)
+      +(duplicates.has(v.id)?'<small>Source checked fragment of '+esc(duplicates.get(v.id).retain)+'</small>':'')
+      +'<label class="check"><input type="checkbox" data-match="'+esc(v.id)+'" '+(checked?'checked':'')+(quality?' disabled':'')+'>Same as query</label>'
+      +'<select data-flag="'+esc(v.id)+'" aria-label="'+esc(v.id)+' crop quality">'+options(flags,quality)+'</select></article>';
+  }).join('');
+  byId('outcome').onchange=e=>{
+    const v=e.target.value;
+    if ((v==='match' && !state.matches.length) || (v==='no_match' && state.matches.length)) {
+      e.target.value=state.outcome;
+      byId('queryHint').textContent=v==='match'?'Tick at least one matched gallery card.':'Clear the marked match before choosing No match.';
+      return;
+    }
+    state.outcome=v;
+    byId('queryHint').textContent='';
+    persist();
+  };
+  byId('notes').oninput=e=>{state.notes=e.target.value;persist();};
+  byId('previous').onclick=()=>{selected--;render();};
+  byId('next').onclick=()=>{selected++;render();};
+  status();
+}
+byId('cohort').innerHTML=options(cohorts.map(c=>[c.id,c.query_camera+' → '+c.gallery_camera]));
+byId('cohort').onchange=e=>{cohort=cohorts.find(c=>c.id===e.target.value);selected=0;render();};
+byId('queryChoice').onchange=e=>{selected=cohort.queries.findIndex(v=>v.id===e.target.value);render();};
+byId('gallery').onchange=e=>{
+  const state=getQuery(), card=e.target.closest('[data-card]');
+  const id=e.target.dataset.match;
+  if (id) {
+    state.matches=e.target.checked?[...state.matches,id]:state.matches.filter(x=>x!==id);
+    if ((state.outcome==='no_match'&&state.matches.length)||(state.outcome==='match'&&!state.matches.length)) {
+      byId('outcome').value=state.outcome='';
+      byId('queryHint').textContent='Update the review outcome after changing matches.';
+    }
+    card.dataset.checked=String(e.target.checked);
+  } else {
+    const id=e.target.dataset.flag;
+    if (!id) return;
+    const flag=e.target.value;
+    const previousFlag = saved.quality[id];
+    saved.quality[id]=flag;
+    if (previousFlag && !flag) {
+      for (const entry of cohort.queries) {
+        const label = saved.queries[entry.id];
+        if (label?.outcome==='match'||label?.outcome==='no_match') label.outcome='';
+      }
+      byId('queryHint').textContent='A gallery track was restored. Confirm the affected query outcomes again.';
+    }
+    const retainedCount=cohort.gallery.filter(g=>!saved.quality[g.id]).length;
+    byId('galleryInfo').textContent=cohort.gallery_camera+' · '+retainedCount+' retained tracks · chronological order';
+    if (flag) {
+      for (const q of Object.values(saved.queries)) {
+        if (q.matches.includes(id)) {
+          q.matches=q.matches.filter(x=>x!==id);
+          if(q.outcome==='match'&&!q.matches.length)q.outcome='';
+        }
+      }
+    }
+    const checkbox=card.querySelector('[data-match]');
+    checkbox.checked=state.matches.includes(id);
+    checkbox.disabled=Boolean(flag);
+    card.dataset.checked=String(checkbox.checked);
+    card.dataset.quality=flag;
+    byId('outcome').value=state.outcome;
+  }
+  persist();
+};
+byId('export').onclick=()=>{
+  const rows=[['record_type','cohort','entry_id','camera','clip','track','decision','matched_gallery_ids','notes']];
+  for (const c of cohorts) {
+    for (const q of c.queries) {
+      const annotation=saved.queries[q.id] || {};
+      rows.push(['query',c.id,q.id,q.camera,q.clip,q.track,annotation.outcome,annotation.matches?.join('|'),annotation.notes]);
+    }
+    for (const g of c.gallery) rows.push(['gallery_crop',c.id,g.id,g.camera,g.clip,g.track,saved.quality[g.id],'','']);
+  }
+  const csv = rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='SafeCity_A1_A4_Independent_Gallery_Review.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  byId('exportNote').textContent='Exported all current review decisions and crop flags.';
+};
+render();
+</script>
+</body>
+</html>
