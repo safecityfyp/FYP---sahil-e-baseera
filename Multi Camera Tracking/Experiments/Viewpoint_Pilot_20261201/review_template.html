@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeCity viewpoint review</title>
+<style>
+* { box-sizing: border-box; }
+:root { font-family: system-ui, sans-serif; color: #152a37; background: #edf3f5; line-height: 1.5; }
+body { margin: 0; }
+main { max-width: 1200px; margin: auto; padding: 24px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+header p { margin-top: 8px; max-width: 82ch; }
+.toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; position: sticky; top: 0;
+  background: #edf3f5; padding: 12px 0; border-bottom: 1px solid #bdcbd1; margin: 12px 0; z-index: 2; }
+button, select { font: inherit; border: 1px solid #859ba6; border-radius: 7px; padding: 7px 10px; }
+button { color: white; background: #13586b; cursor: pointer; font-weight: 650; }
+select { background: white; color: inherit; width: 100%; }
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #075889; outline-offset: 2px; }
+article { background: white; margin: 14px 0; padding: 16px; border: 1px solid #c5d3d9; border-radius: 10px; }
+h2 { font-size: 1.08rem; margin-bottom: 10px; }
+h3 { font-size: 0.98rem; }
+.tracks, .photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.track { min-width: 0; }
+.photo img { width: 100%; height: 160px; object-fit: contain; display: block;
+  border-radius: 6px; background: #f0f4f5; margin: 5px 0; }
+label, small { display: block; color: #405964; }
+label { font-size: 0.9rem; margin: 5px 0; }
+.toolbar label { margin: 0; }
+.hide-suggestions .suggestion { visibility: hidden; }
+@media (max-width: 720px) { main { padding: 12px; } .tracks { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>SafeCity viewpoint review</h1>
+    <p>These five pairs were already reviewed as the same car. Check the angle of each crop. Use Front or Rear when that end is prominent, Side for a broadside view, and Uncertain when you cannot tell.</p>
+    <p>Qwen suggestions appear under each crop. Open a crop to see it at full size. Export the CSV when you finish.</p>
+  </header>
+  <div class="toolbar">
+    <button type="button" id="export">Export viewpoint CSV</button>
+    <label><input type="checkbox" id="suggestions" checked> Show Qwen suggestions</label>
+    <span id="progress" role="status"></span>
+  </div>
+  <div id="cases"></div>
+</main>
+<script>
+const cases = /*__CASES__*/;
+const version = '__REVIEW_VERSION__';
+const storageKey = 'sc-viewpoint-review-' + version;
+const options = /*__OPTIONS__*/;
+const choices = Object.keys(options);
+let saved = {};
+let persistent = true;
+try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; }
+catch { persistent = false; }
+const fields = ['case_id', 'entry_id', 'role', 'camera', 'clip', 'track', 'frame', 'suggested_view', 'reviewed_view'];
+const labels = cases.flatMap(group => group.tracks.flatMap(track => track.images.map(photo => ({
+  case_id: group.query, entry_id: track.entry, role: track.role, camera: track.camera,
+  clip: track.clip, track: track.track, frame: photo.frame, suggested_view: photo.suggested_view,
+  key: track.entry + '-' + photo.frame,
+}))));
+
+function status() {
+  const done = labels.filter(label => choices.includes(saved[label.key])).length;
+  document.getElementById('progress').textContent =
+    done + ' of ' + labels.length + ' crops reviewed · ' + (persistent ? 'saved in this browser' : 'export before closing');
+}
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+function photoCard(track, photo, index) {
+  const card = element('div', '', 'photo');
+  const anchor = element('a');
+  anchor.href = photo.path;
+  anchor.target = '_blank';
+  anchor.rel = 'noopener';
+  const image = element('img');
+  image.src = photo.path;
+  image.alt = track.role + ' crop ' + (index + 1) + ' at ' + track.camera;
+  image.loading = 'lazy';
+  anchor.append(image);
+  const key = track.entry + '-' + photo.frame;
+  const label = element('label', 'Qwen suggests ' + options[photo.suggested_view], 'suggestion');
+  label.htmlFor = key;
+  const select = element('select');
+  select.id = key;
+  select.setAttribute('aria-label', image.alt + ' viewpoint');
+  select.add(new Option('Choose viewpoint', ''));
+  for (const choice of choices) select.add(new Option(options[choice], choice));
+  select.value = saved[key] || '';
+  select.onchange = () => {
+    saved[key] = select.value;
+    try { localStorage.setItem(storageKey, JSON.stringify(saved)); }
+    catch { persistent = false; }
+    status();
+  };
+  card.append(anchor, label, select);
+  return card;
+}
+
+for (const group of cases) {
+  const article = element('article');
+  const grid = element('div', '', 'tracks');
+  for (const track of group.tracks) {
+    const col = element('div', '', 'track');
+    col.append(element('h3', track.role + ' · ' + track.camera));
+    const photos = element('div', '', 'photos');
+    track.images.forEach((photo, index) => photos.append(photoCard(track, photo, index)));
+    col.append(photos);
+    grid.append(col);
+  }
+  article.append(element('h2', group.query), grid);
+  document.getElementById('cases').append(article);
+}
+
+document.getElementById('export').onclick = () => {
+  const data = labels.map(row => fields.map(field => field === 'reviewed_view' ? saved[row.key] : row[field]));
+  const raw = [fields, ...data].map(row => row.map(v => '"' + String(v ?? '').replaceAll('"', '""') + '"').join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\ufeff', raw], {type: 'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'SafeCity_Viewpoint_Review.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+document.getElementById('suggestions').onchange = event => {
+  document.getElementById('cases').classList.toggle('hide-suggestions', !event.target.checked);
+};
+status();
+</script>
+</body>
+</html>
