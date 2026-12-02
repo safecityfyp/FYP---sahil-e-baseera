@@ -1,0 +1,2 @@
+camera,file,offset_s,why,clock,res,codec,clip_frames,v2_proc_fps,v2_vehicle_tracks,v2_tracks_with_plate_read,v2_plate_events,v2_ocr_reads,v2_seconds,v1_proc_fps,v1_vehicle_tracks,v1_tracks_with_plate_read,v1_plate_events,v1_ocr_reads,v1_seconds,both,v1_only,v2_only,v2_confirmed,v1_bikes,v2_bikes,status,wall_s
+A4-CH8,NVR_ch8_main_20261009163000_20261009170003.mp4,300.0,clock 16:35,16:35:00,2560x1440,hevc,500,6.28,27,9,0,835,79.6,8.27,27,5,0,558,60.5,,,,0,0,0,ok,142
