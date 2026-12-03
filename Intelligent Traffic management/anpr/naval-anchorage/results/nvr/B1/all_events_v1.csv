@@ -1,0 +1,5 @@
+video,plate,confidence,vehicle,first_s,last_s,track_ids,n_reads,support,plate_px_h,image,camera
+B1-CH15.mp4,DC37,0.782,car,0.0,119.96,1,40,20,36,B1-CH15_DC37_T1.jpg,B1-CH15
+B1-CH16.mp4,BEE316,0.57,car,0.0,3.24,1,26,5,26,B1-CH16_BEE316_T1.jpg,B1-CH16
+B1-CH16.mp4,ARL927,0.571,car,110.64,112.4,65,40,6,54,B1-CH16_ARL927_T65.jpg,B1-CH16
+B1-CH7.mp4,IDF745,0.732,car,0.0,120.16,1,40,32,36,B1-CH7_IDF745_T1.jpg,B1-CH7
