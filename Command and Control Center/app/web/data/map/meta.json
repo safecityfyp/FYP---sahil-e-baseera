@@ -1,0 +1,48 @@
+{
+ "generated": "2026-12-03T11:36:35",
+ "bounds": [
+  73.1886548,
+  33.5638502,
+  73.2121974,
+  33.5971767
+ ],
+ "counts": {
+  "cameras": 97,
+  "cameras_by_mapping": {
+   "camera": 32,
+   "site": 42,
+   "none": 23
+  },
+  "cameras_with_footage": 74,
+  "cones": 94,
+  "sites": 50,
+  "sites_in_graph": 37,
+  "blocks": 13,
+  "street_links": 56,
+  "street_links_by_tier": {
+   "boulevard": 13,
+   "ring": 20,
+   "branch": 3,
+   "street": 20
+  },
+  "drive_points": 3263,
+  "drive_passes": 48
+ },
+ "roads": {
+  "double_road_km": 14.23,
+  "double_carriageway_km": 28.45,
+  "main_road_km": 4.99
+ },
+ "speed_rule": {
+  "limit_kmh": 45,
+  "fine_above_kmh": 50
+ },
+ "kml_track_vs_xlsx": {
+  "kml_points": 3199,
+  "median_dist_to_xlsx_m": 5.9,
+  "p95_dist_to_xlsx_m": 27.8
+ },
+ "excluded_sites": [
+  "S00"
+ ]
+}
