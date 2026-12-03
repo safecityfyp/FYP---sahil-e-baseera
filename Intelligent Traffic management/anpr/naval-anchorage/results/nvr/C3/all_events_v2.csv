@@ -1,0 +1,3 @@
+video,plate,confidence,vehicle,first_s,last_s,track_ids,n_reads,support,plate_px_h,image,status,camera
+C3-D2.mp4,DCI7,0.634,car,9.32,13.28,7,1,1,112,C3-D2_DCI7_T7.jpg,review,C3-D2
+C3-D3.mp4,CMB866,0.657,motorcycle,26.52,29.96,9,1,1,123,C3-D3_CMB866_T9.jpg,review,C3-D3

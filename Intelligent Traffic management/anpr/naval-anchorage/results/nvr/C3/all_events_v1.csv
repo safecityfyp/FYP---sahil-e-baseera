@@ -1,0 +1,2 @@
+video,plate,confidence,vehicle,first_s,last_s,track_ids,n_reads,support,plate_px_h,image,camera
+C3-D3.mp4,CMB866,0.657,motorcycle,26.52,29.96,9,1,1,123,C3-D3_CMB866_T9.jpg,C3-D3
