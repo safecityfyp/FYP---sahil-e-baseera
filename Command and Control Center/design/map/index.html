@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Map · Safe City Anchorage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+
+  <aside class="side" aria-label="Safe City Anchorage">
+    <div class="brand">
+      <p class="wordmark">Safe City Anchorage</p>
+      <p class="place">Naval Anchorage, Islamabad</p>
+    </div>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="#map" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+        Map
+      </a>
+      <a href="#wall" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="8" height="6.5" rx="1"/><rect x="13" y="4.5" width="8" height="6.5" rx="1"/><rect x="3" y="13" width="8" height="6.5" rx="1"/><rect x="13" y="13" width="8" height="6.5" rx="1"/></svg>
+        Video wall<span class="sr-only">, not built yet</span>
+      </a>
+      <a href="#violations" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5a8 8 0 1 1 16 0"/><path d="m12 17.5 4.5-5"/></svg>
+        Violations<span class="sr-only">, not built yet</span>
+      </a>
+      <a href="#search" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5.2-5.2"/></svg>
+        Vehicle search<span class="sr-only">, not built yet</span>
+      </a>
+      <a href="#stats" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>
+        Statistics<span class="sr-only">, not built yet</span>
+      </a>
+      <a href="#sources" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+        Sources and settings<span class="sr-only">, not built yet</span>
+      </a>
+    </nav>
+
+    <section class="layers" aria-labelledby="layers-h">
+      <h2 id="layers-h">On the map</h2>
+
+      <fieldset class="basemap">
+        <legend class="sr-only">Basemap</legend>
+        <label><input type="radio" name="basemap" value="imagery" checked> Satellite</label>
+        <label><input type="radio" name="basemap" value="streets"> Streets</label>
+      </fieldset>
+
+      <div class="layer">
+        <label><input type="checkbox" data-layer="roads" checked> Main roads</label>
+        <ul class="key">
+          <li><i class="sw-double"></i>Double roads <b data-count="double"></b></li>
+          <li><i class="sw-line sw-main"></i>Other main roads <b data-count="main"></b></li>
+        </ul>
+      </div>
+
+      <div class="layer">
+        <label><input type="checkbox" data-layer="cameras" checked> Cameras</label>
+        <ul class="key">
+          <li><i class="sw-dot sw-cam-linked"></i>Linked to a recorder channel <b data-count="camera"></b></li>
+          <li><i class="sw-dot sw-cam-site"></i>Recorder known, channel not <b data-count="site"></b></li>
+          <li><i class="sw-dot sw-cam-none"></i>No recorder <b data-count="none"></b></li>
+        </ul>
+      </div>
+
+      <div class="layer">
+        <label><input type="checkbox" data-layer="cones" checked> Fields of view</label>
+      </div>
+      <div class="layer">
+        <label><input type="checkbox" data-layer="blocks" checked> Blocks</label>
+      </div>
+      <div class="layer">
+        <label><input type="checkbox" data-layer="sites" checked> Site names</label>
+      </div>
+      <div class="layer">
+        <label><input type="checkbox" data-layer="drive" checked> Replay car, 9 Oct drive</label>
+        <ul class="key">
+          <li><i class="sw-car sw-ok"></i>At or under 45 km/h</li>
+          <li><i class="sw-car sw-over"></i>Over 45 km/h limit</li>
+          <li><i class="sw-car sw-fine"></i>Over 50 km/h, fine threshold</li>
+        </ul>
+      </div>
+      <div class="layer">
+        <label><input type="checkbox" data-layer="links"> Camera-to-camera links</label>
+        <ul class="key">
+          <li><i class="sw-line sw-links"></i>Survey road graph used by Re-ID <b data-count="links"></b></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="side-foot">
+      <p>Cameras and blocks from survey KML v5. Road shapes from OpenStreetMap. S00 Zero Point is outside the society and not shown.</p>
+      <p class="codename">Sahil-e-Baseera, final year project</p>
+    </footer>
+  </aside>
+
+  <main class="stage">
+    <div id="map" class="map" role="region" aria-label="Map of Naval Anchorage with cameras, main roads and double roads"></div>
+    <div class="tip" id="tip" hidden></div>
+    <button class="fit" id="fit" type="button" title="Show the whole society (F)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <span>Whole society</span>
+    </button>
+  </main>
+
+  <aside class="inspector" id="inspector" aria-labelledby="insp-title" hidden>
+    <header class="insp-head">
+      <div id="insp-title-wrap"><h2 id="insp-title"></h2></div>
+      <button class="icon-btn" id="insp-close" type="button" aria-label="Close details (Esc)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="insp-body" id="insp-body"></div>
+  </aside>
+
+  <section class="replay" aria-label="Replay of the reference drive">
+    <div class="replay-controls">
+      <button class="play" id="play" type="button">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13"/></svg>
+        <span class="sr-only" id="play-label">Play replay</span>
+      </button>
+      <div class="clock">
+        <output id="clock" for="scrub">16:53:06</output>
+        <span class="clock-sub">9 Oct 2026, PKT, GPS time</span>
+      </div>
+      <div class="speed" aria-live="off">
+        <output id="speed">0.0</output><span class="unit">km/h</span>
+        <span class="speed-state" id="speed-state">At or under limit</span>
+      </div>
+      <fieldset class="rate">
+        <legend class="sr-only">Replay speed</legend>
+        <label><input type="radio" name="rate" value="1"> 1×</label>
+        <label><input type="radio" name="rate" value="4" checked> 4×</label>
+        <label><input type="radio" name="rate" value="16"> 16×</label>
+      </fieldset>
+      <label class="follow"><input type="checkbox" id="follow"> Follow car</label>
+      <div class="jumps">
+        <button type="button" class="jump" id="jump-case"></button>
+        <button type="button" class="jump" id="jump-peak"></button>
+      </div>
+    </div>
+    <div class="strip" id="strip">
+      <canvas id="strip-canvas" aria-hidden="true"></canvas>
+      <div class="strip-lines" aria-hidden="true">
+        <span class="line-45">45</span>
+        <span class="line-50">50</span>
+      </div>
+      <div class="passes" id="passes" aria-hidden="true"></div>
+      <label class="sr-only" for="scrub">Replay time</label>
+      <input type="range" id="scrub" min="0" max="3282" step="1" value="0">
+      <div class="strip-axis" id="axis" aria-hidden="true"></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
