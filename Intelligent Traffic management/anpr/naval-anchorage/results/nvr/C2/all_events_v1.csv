@@ -1,0 +1,5 @@
+video,plate,confidence,vehicle,first_s,last_s,track_ids,n_reads,support,plate_px_h,image,camera
+C2-D2.mp4,BAW522,0.914,car,62.55,72.6,77,40,30,42,C2-D2_BAW522_T77.jpg,C2-D2
+C2-D6.mp4,RVT287,0.694,truck,95.6,101.27,50,40,8,35,C2-D6_RVT287_T50.jpg,C2-D6
+C2-D7.mp4,BIT22,0.592,truck,74.36,76.2,15,6,2,51,C2-D7_BIT22_T15.jpg,C2-D7
+C2-D8.mp4,BUG776,0.923,car,58.56,120.11,12,40,31,33,C2-D8_BUG776_T12.jpg,C2-D8
