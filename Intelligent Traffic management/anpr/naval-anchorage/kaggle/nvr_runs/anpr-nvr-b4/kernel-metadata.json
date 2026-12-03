@@ -1,0 +1,17 @@
+{
+ "id": "muhammmadammar/anpr-nvr-b4",
+ "title": "anpr-nvr-b4",
+ "code_file": "anpr-nvr-b4.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "muhammmadammar/naval-oct9-b4",
+  "muhammmadammar/anpr-video-detector-model"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
