@@ -1,0 +1,7 @@
+video,plate,confidence,vehicle,first_s,last_s,track_ids,n_reads,support,plate_px_h,image,status,camera
+B3-CH2.mp4,Z2444,0.492,motorcycle,24.32,78.08,15,1,1,50,B3-CH2_Z2444_T15.jpg,review,B3-CH2
+B3-CH2.mp4,Z444,0.616,motorcycle,85.12,119.96,39,2,2,48,B3-CH2_Z444_T39.jpg,review,B3-CH2
+B3-CH4.mp4,Z457,0.715,car,0.0,119.96,15,16,13,18,B3-CH4_Z457_T15.jpg,review,B3-CH4
+B3-CH4.mp4,FYR014,0.438,motorcycle,0.0,82.52,17,2,1,29,B3-CH4_FYR014_T17.jpg,review,B3-CH4
+B3-CH5.mp4,B1144,0.404,motorcycle,0.0,119.96,3,40,31,42,B3-CH5_B1144_T3.jpg,confirmed,B3-CH5
+B3-CH6.mp4,MT2244,0.592,car,0.0,119.96,1,40,0,21,B3-CH6_MT2244_T1.jpg,review,B3-CH6
