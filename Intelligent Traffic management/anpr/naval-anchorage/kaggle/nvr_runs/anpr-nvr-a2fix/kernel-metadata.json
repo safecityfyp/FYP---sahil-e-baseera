@@ -1,0 +1,17 @@
+{
+ "id": "muhammmadammar/anpr-nvr-a2fix",
+ "title": "anpr-nvr-a2fix",
+ "code_file": "anpr-nvr-a2fix.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "muhammmadammar/naval-oct9-a2",
+  "muhammmadammar/anpr-video-detector-model"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
