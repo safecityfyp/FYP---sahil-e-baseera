@@ -1,0 +1,10 @@
+video,plate,confidence,vehicle,first_s,last_s,track_ids,n_reads,support,plate_px_h,image,status,camera
+B4-D4.mp4,G741,0.416,motorcycle,71.64,75.96,128,7,1,36,B4-D4_G741_T128.jpg,confirmed,B4-D4
+B4-D4.mp4,ABD589,0.662,car,82.04,99.84,179,40,5,64,B4-D4_ABD589_T179.jpg,confirmed,B4-D4
+B4-D4.mp4,ABV373,0.927,car,88.04,110.24,185,40,29,55,B4-D4_ABV373_T185.jpg,confirmed,B4-D4
+B4-D6.mp4,I4163,0.555,bus,26.12,27.6,111,1,1,14,B4-D6_I4163_T111.jpg,review,B4-D6
+B4-D7.mp4,AQU640,0.935,car,14.89,26.38,8|15,53,42,58,B4-D7_AQU640_T15.jpg,confirmed,B4-D7
+B4-D7.mp4,AFC941,0.848,car,27.23,35.03,28,40,21,66,B4-D7_AFC941_T28.jpg,confirmed,B4-D7
+B4-D7.mp4,BLP1310,0.842,motorcycle,47.82,50.72,43,40,29,74,B4-D7_BLP1310_T43.jpg,confirmed,B4-D7
+B4-D7.mp4,UB202,0.928,car,57.67,66.76,50,40,37,103,B4-D7_UB202_T50.jpg,confirmed,B4-D7
+B4-D7.mp4,RIS3457,0.926,truck,72.06,83.55,53,40,30,62,B4-D7_RIS3457_T53.jpg,confirmed,B4-D7
