@@ -1,0 +1,47 @@
+# Local recordings and review media
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.bmp
+*.pdf
+*.xlsx
+# Weights and vector stores
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+*.gguf
+*.npy
+*.npz
+*.parquet
+*.faiss
+# Environments, third-party runtimes, caches and logs
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.log
+runtime/
+models/
+node_modules/
+.cache/
+*.tmp
+*.lock
+# Generated footage metadata and review exports
+Exports/
+Crops/
+Overview/
+Data/
+runs/
+Staging/
+Preflight/
+*.csv
+.env
+.env.*
