@@ -1,0 +1,3 @@
+video,plate,confidence,vehicle,first_s,last_s,track_ids,n_reads,support,plate_px_h,image,camera
+C4-D4.mp4,BEU498,0.748,car,59.88,68.52,198,40,12,55,C4-D4_BEU498_T198.jpg,C4-D4
+C4-D8.mp4,I2533,0.578,motorcycle,82.76,85.64,24,2,1,36,C4-D8_I2533_T24.jpg,C4-D8

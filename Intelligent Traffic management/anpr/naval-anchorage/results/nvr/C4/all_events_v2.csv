@@ -1,0 +1,6 @@
+video,plate,confidence,vehicle,first_s,last_s,track_ids,n_reads,support,plate_px_h,image,status,camera
+C4-D3.mp4,NF152,0.608,truck,103.59,103.87,158,1,1,24,C4-D3_NF152_T158.jpg,review,C4-D3
+C4-D4.mp4,O59389,0.511,motorcycle,49.08,49.44,165,6,0,36,C4-D4_O59389_T165.jpg,confirmed,C4-D4
+C4-D4.mp4,BEU498,0.748,car,59.88,68.52,198,40,12,55,C4-D4_BEU498_T198.jpg,confirmed,C4-D4
+C4-D8.mp4,T14337,0.449,motorcycle,50.28,52.76,14,1,1,14,C4-D8_T14337_T14.jpg,review,C4-D8
+C4-D8.mp4,I2533,0.519,motorcycle,82.76,85.64,24,3,1,36,C4-D8_I2533_T24.jpg,confirmed,C4-D8
