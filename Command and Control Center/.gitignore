@@ -1,0 +1,17 @@
+# Large or private outputs stay out of git
+app/cache/
+app/data/
+app/.venv-anpr/
+data/
+!data/v1/README.md
+runs/
+docs/review/
+docs/screenshots/*.png
+__pycache__/
+*.pyc
+*.log
+*.onnx
+*.pt
+*.engine
+*.mp4
+*.mkv
