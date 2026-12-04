@@ -1,0 +1,14 @@
+,value
+cameras,95.0
+ok,95.0
+v1_events,166.0
+v2_events,197.0
+v2_confirmed,149.0
+v1_bikes,11.0
+v2_bikes,33.0
+same_plate_both,158.0
+v1_only,7.0
+v2_only,38.0
+v1_fps,7.26
+v2_fps,6.75
+cams_with_any_v2_plate,49.0
