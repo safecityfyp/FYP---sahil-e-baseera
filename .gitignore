@@ -1,0 +1,18 @@
+# Raw footage, archives and model weights stay out of git
+*.mp4
+*.avi
+*.mkv
+*.zip
+*.pt
+*.onnx
+*.engine
+Car On Each Camera-*/
+Pics Per Camera-*/
+# Raw GPS logs, camera topology and full-size site maps
+*.gpx
+*.kml
+*.xlsx
+anchorage_*.jpg
+naval_anchorage_*.jpg
+__pycache__/
+*.pyc
