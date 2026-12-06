@@ -1,0 +1,12 @@
+# Large or regenerable outputs stay out of git
+*.mp4
+*.zip
+*.pt
+*.onnx
+*.log
+__pycache__/
+kaggle_outputs/
+# Kaggle credentials must never be committed
+kaggle.json
+access_token
+.env
